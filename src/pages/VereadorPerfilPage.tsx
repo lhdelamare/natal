@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowRight,
   Building2,
   Calendar,
   ExternalLink,
@@ -13,6 +14,7 @@ import {
   Search,
 } from 'lucide-react';
 import {
+  loadGastosDetalhe,
   loadGrupoPropostas,
   loadResumo,
   loadSessoes,
@@ -20,6 +22,7 @@ import {
   loadVotacoes,
 } from '../lib/dataLoader';
 import {
+  formatCurrencyCompact,
   formatDate,
   formatMonth,
   formatNumber,
@@ -31,14 +34,23 @@ import {
 } from '../lib/format';
 import { GRUPOS_VISUAL, partyHeaderBg } from '../lib/grupoColors';
 import { saplLinks } from '../lib/saplLinks';
-import type { GrupoSlug, PropostaItem, ResumoData, Sessao, Vereador, Votacao } from '../types/dados';
+import type {
+  GrupoSlug,
+  PropostaItem,
+  ResumoData,
+  Sessao,
+  Vereador,
+  VereadorGastoDetalhe,
+  Votacao,
+} from '../types/dados';
 import { Avatar } from '../components/Avatar';
 import { Badge } from '../components/Badge';
 import { RegraClassificacaoBox } from '../components/RegraClassificacaoBox';
 import { SourceNumber } from '../components/SourceNumber';
+import { VereadorGastosSection } from '../components/VereadorGastosSection';
 import { VotacaoCard } from '../components/VotacaoCard';
 
-type VoteFilter = 'declarados' | 'contrario' | 'abstencao' | 'presente' | 'ausente';
+type VoteFilter = 'declarados' | 'sim' | 'contrario' | 'abstencao' | 'presente' | 'ausente';
 
 const VALID_GRUPOS: GrupoSlug[] = [
   'melhorias_bairros',
@@ -61,6 +73,7 @@ export function VereadorPerfilPage() {
   const [vereadores, setVereadores] = useState<Vereador[]>([]);
   const [sessoes, setSessoes] = useState<Sessao[]>([]);
   const [votacoes, setVotacoes] = useState<Votacao[]>([]);
+  const [gastoDetalhe, setGastoDetalhe] = useState<VereadorGastoDetalhe | null>(null);
   const [grupoItems, setGrupoItems] = useState<PropostaItem[]>([]);
   const [loadingGrupo, setLoadingGrupo] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -74,15 +87,31 @@ export function VereadorPerfilPage() {
   useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
     setLoading(true);
-    Promise.all([loadResumo(), loadVereadores(), loadSessoes(), loadVotacoes()])
-      .then(([r, v, s, vot]) => {
+    Promise.all([
+      loadResumo(),
+      loadVereadores(),
+      loadSessoes(),
+      loadVotacoes(),
+      loadGastosDetalhe().catch(() => null),
+    ])
+      .then(([r, v, s, vot, gd]) => {
         setResumo(r);
         setVereadores(v);
         setSessoes(s);
         setVotacoes(vot);
+        setGastoDetalhe(gd?.[String(parlId)] ?? null);
       })
       .finally(() => setLoading(false));
   }, [parlId]);
+
+  useEffect(() => {
+    if (loading || !window.location.hash) return;
+    const targetId = window.location.hash.slice(1);
+    const el = document.getElementById(targetId);
+    if (el) {
+      window.setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+  }, [loading, parlId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -111,7 +140,11 @@ export function VereadorPerfilPage() {
 
   const sessoesOrdinarias = useMemo(() => {
     return sessoes
-      .filter((s) => s.tipo === 'Ordinária' && (s.presentes_sessao.length > 0 || s.presentes_ordem_dia.length > 0))
+      .filter(
+        (s) =>
+          s.tipo.toLowerCase().includes('ordin') &&
+          (s.presentes_sessao.length > 0 || s.presentes_ordem_dia.length > 0),
+      )
       .map((s) => {
         const naAbertura = s.presentes_sessao.includes(parlId);
         const naOd = s.presentes_ordem_dia.includes(parlId);
@@ -125,6 +158,7 @@ export function VereadorPerfilPage() {
   }, [sessoes, parlId]);
 
   const votacoesFiltradas = useMemo(() => {
+    const sim = votacoes.filter((v) => (v.votos_sim_ids ?? []).includes(parlId));
     const contrarios = votacoes.filter((v) => v.votos_contrarios_ids.includes(parlId));
     const abstencoes = votacoes.filter((v) => v.abstencoes_ids.includes(parlId));
     const declarados = votacoes.filter(
@@ -135,6 +169,7 @@ export function VereadorPerfilPage() {
 
     const map: Record<VoteFilter, Votacao[]> = {
       declarados,
+      sim,
       contrario: contrarios,
       abstencao: abstencoes,
       presente: presentes,
@@ -143,6 +178,7 @@ export function VereadorPerfilPage() {
     return {
       counts: {
         declarados: declarados.length,
+        sim: sim.length,
         contrario: contrarios.length,
         abstencao: abstencoes.length,
         presente: presentes.length,
@@ -192,6 +228,17 @@ export function VereadorPerfilPage() {
   const gruposInfo = resumo?.grupos ?? [];
   const activeGrupoMeta = gruposInfo.find((g) => g.slug === activeGrupo);
   const activeVis = GRUPOS_VISUAL[activeGrupo];
+
+  const voteTabs: [VoteFilter, string][] = [
+    ['declarados', `Voto contra ou abstenção (${votacoesFiltradas.counts.declarados})`],
+    ...(votacoesFiltradas.counts.sim > 0
+      ? ([['sim', `Votou Sim (${votacoesFiltradas.counts.sim})`]] as [VoteFilter, string][])
+      : []),
+    ['contrario', `Votou Não (${votacoesFiltradas.counts.contrario})`],
+    ['abstencao', `Abstenção (${votacoesFiltradas.counts.abstencao})`],
+    ['presente', `Presente na votação (${votacoesFiltradas.counts.presente})`],
+    ['ausente', `Ausente na votação (${votacoesFiltradas.counts.ausente})`],
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-10">
@@ -271,7 +318,7 @@ export function VereadorPerfilPage() {
                 className="inline-flex items-center gap-1.5 font-label text-label-sm font-semibold text-blue-700 hover:underline pt-2 border-t border-slate-100 mt-1"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Ficha oficial na Câmara (SAPL)</span>
+                <span>Fonte oficial na Câmara (SAPL)</span>
               </a>
             </div>
           </section>
@@ -280,6 +327,7 @@ export function VereadorPerfilPage() {
             {[
               { href: '#resumo', label: 'Resumo dos números' },
               { href: '#propostas', label: 'Propostas por grupo' },
+              ...(gastoDetalhe ? [{ href: '#gastos', label: 'Cota parlamentar (gastos)' }] : []),
               { href: '#presenca', label: 'Presença nas reuniões' },
               { href: '#votacoes', label: 'Como votou' },
               { href: '#comissoes', label: 'Comissões e bio oficial' },
@@ -298,110 +346,107 @@ export function VereadorPerfilPage() {
         {/* CONTEÚDO PRINCIPAL */}
         <div className="lg:col-span-9 flex flex-col gap-10 min-w-0">
           {/* 1. RESUMO DOS NÚMEROS */}
-          <section id="resumo" className="flex flex-col gap-4">
+          <section id="resumo" className="flex flex-col gap-4 scroll-mt-24">
             <div className="pb-3 border-b border-slate-200/80">
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg font-bold tracking-tight text-slate-950">
                 Dados oficiais no mandato atual
               </h2>
               <p className="font-body text-body-md text-slate-600">
-                Toque em qualquer número para abrir a fonte oficial no SAPL da Câmara de Natal.
+                Toque nos indicadores abaixo para navegar pelas seções detalhadas desta ficha.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
-              <article className="bg-slate-50/90 border border-slate-200/80 rounded-3xl p-5 flex flex-col justify-between gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+              <a
+                href="#presenca"
+                className="bg-slate-50/90 border border-slate-200/80 hover:border-slate-400 rounded-3xl p-5 flex flex-col justify-between gap-2.5 transition-colors"
+              >
                 <span className="font-label text-[11px] uppercase tracking-wider text-slate-500">
-                  Presença (Relatório SAPL)
+                  Presença (Ordem do Dia)
                 </span>
-                <SourceNumber
-                  href={saplLinks.presencaRelatorio}
-                  title="Abrir relatório oficial de presenças no SAPL (Ordem do Dia)"
-                  className="font-headline text-headline-lg font-bold text-slate-950 w-fit"
-                >
+                <span className="font-headline text-headline-lg font-bold text-slate-950 tabular-nums">
                   {formatPercent(vereador.presenca.taxa_ordem_dia_pct)}
-                </SourceNumber>
+                </span>
                 <div className="font-body text-[12px] text-slate-600 space-y-0.5">
                   <div>
-                    Hora da votação (Ordem do Dia):{' '}
-                    <SourceNumber
-                      href={saplLinks.presencaRelatorio}
-                      className="font-mono font-bold text-slate-900"
-                      iconClassName="w-3 h-3"
-                    >
+                    Votação:{' '}
+                    <strong className="font-mono text-slate-900">
                       {vereador.presenca.presente_ordem_dia}/{vereador.presenca.sessoes_ordem_dia_total ?? 211}
-                    </SourceNumber>
+                    </strong>
                   </div>
                   <div>
-                    Abertura da reunião:{' '}
-                    <SourceNumber
-                      href={saplLinks.presencaRelatorio}
-                      className="font-mono font-bold text-slate-900"
-                      iconClassName="w-3 h-3"
-                    >
-                      {vereador.presenca.presente_abertura}/{vereador.presenca.sessoes_total} (
-                      {formatPercent(vereador.presenca.taxa_abertura_pct ?? vereador.presenca.taxa_pct)})
-                    </SourceNumber>
+                    Abertura:{' '}
+                    <strong className="font-mono text-slate-900">
+                      {vereador.presenca.presente_abertura}/{vereador.presenca.sessoes_total}
+                    </strong>
                   </div>
                 </div>
-              </article>
+              </a>
 
-              <article className="bg-blue-50/60 border border-blue-200/70 rounded-3xl p-5 flex flex-col justify-between gap-2.5">
+              <a
+                href="#propostas"
+                className="bg-blue-50/60 border border-blue-200/70 hover:border-blue-400 rounded-3xl p-5 flex flex-col justify-between gap-2.5 transition-colors"
+              >
                 <span className="font-label text-[11px] uppercase tracking-wider text-blue-800/80">
-                  Total de propostas apresentadas
+                  Total de propostas
                 </span>
-                <SourceNumber
-                  href={saplLinks.parlamentarTodasMaterias(vereador.autor_id, vereador.id)}
-                  title={`Conferir todas as propostas de ${vereador.nome} no SAPL`}
-                  className="font-headline text-headline-lg font-bold text-blue-700 w-fit"
-                >
+                <span className="font-headline text-headline-lg font-bold text-blue-700 tabular-nums">
                   {formatNumber(vereador.producao.total_materias)}
-                </SourceNumber>
+                </span>
                 <p className="font-body text-[12px] text-slate-600">
-                  2025: <strong className="text-slate-900">{formatNumber(vereador.producao.por_ano['2025'] ?? 0)}</strong> · 2026:{' '}
+                  2025:{' '}
+                  <strong className="text-slate-900">{formatNumber(vereador.producao.por_ano['2025'] ?? 0)}</strong> ·
+                  2026:{' '}
                   <strong className="text-slate-900">{formatNumber(vereador.producao.por_ano['2026'] ?? 0)}</strong>
                 </p>
-              </article>
+              </a>
 
-              <article className="bg-rose-50/50 border border-rose-200/70 rounded-3xl p-5 flex flex-col justify-between gap-2.5">
+              {vereador.gastos && (
+                <a
+                  href="#gastos"
+                  className="bg-emerald-50/60 border border-emerald-200/70 hover:border-emerald-400 rounded-3xl p-5 flex flex-col justify-between gap-2.5 transition-colors"
+                >
+                  <span className="font-label text-[11px] uppercase tracking-wider text-emerald-800/90">
+                    Cota Parlamentar
+                  </span>
+                  <span className="font-headline text-[24px] leading-tight font-bold text-emerald-900 tabular-nums">
+                    {formatCurrencyCompact(vereador.gastos.total_geral)}
+                  </span>
+                  <p className="font-body text-[12px] text-slate-600">
+                    {formatNumber(vereador.gastos.qtd_notas)} notas · {vereador.gastos.meses_com_dados} meses
+                  </p>
+                </a>
+              )}
+
+              <a
+                href="#votacoes"
+                className="bg-rose-50/50 border border-rose-200/70 hover:border-rose-400 rounded-3xl p-5 flex flex-col justify-between gap-2.5 transition-colors"
+              >
                 <span className="font-label text-[11px] uppercase tracking-wider text-rose-900/70">
                   Votos declarados em ata
                 </span>
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <SourceNumber
-                    href={saplLinks.sessoesGestao}
-                    title="Conferir atas de votação no SAPL"
-                    className="font-headline text-headline-md font-bold text-rose-700"
-                    iconClassName="w-3.5 h-3.5"
-                  >
-                    {vereador.votacoes.votos_contrarios_declarados} contra
-                  </SourceNumber>
+                <div className="flex flex-wrap items-baseline gap-1.5">
+                  <span className="font-headline text-headline-md font-bold text-rose-700 tabular-nums">
+                    {vereador.votacoes.votos_contrarios_declarados} não
+                  </span>
                   <span className="text-slate-300">·</span>
-                  <SourceNumber
-                    href={saplLinks.sessoesGestao}
-                    title="Conferir atas de votação no SAPL"
-                    className="font-headline text-headline-md font-bold text-amber-700"
-                    iconClassName="w-3.5 h-3.5"
-                  >
+                  <span className="font-headline text-headline-md font-bold text-amber-700 tabular-nums">
                     {vereador.votacoes.abstencoes_declaradas} abst.
-                  </SourceNumber>
+                  </span>
                 </div>
                 <p className="font-body text-[12px] text-slate-600">
-                  Presente na hora da votação em{' '}
-                  <SourceNumber
-                    href={saplLinks.sessoesGestao}
-                    className="font-mono font-bold text-slate-900"
-                    iconClassName="w-3 h-3"
-                  >
+                  Presente em{' '}
+                  <strong className="font-mono text-slate-900">
                     {formatNumber(vereador.votacoes.presente_ordem_dia_votacoes)}
-                  </SourceNumber>{' '}
+                  </strong>{' '}
                   votações
                 </p>
-              </article>
+              </a>
             </div>
           </section>
 
           {/* 2. PROPOSTAS CLASSIFICADAS NOS 5 GRUPOS */}
-          <section id="propostas" className="flex flex-col gap-4">
+          <section id="propostas" className="flex flex-col gap-4 scroll-mt-24">
             <div className="flex flex-col gap-1">
               <h2 className="font-headline text-headline-md font-bold text-slate-950">
                 O que {vereador.nome} apresentou (por grupo)
@@ -412,16 +457,13 @@ export function VereadorPerfilPage() {
               </p>
             </div>
 
-            {/* 5 cards coloridos por grupo (padrão Homenagem ou Trabalho) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {gruposInfo.map((g) => {
                 const count = vereador.producao.grupos?.[g.slug] ?? 0;
                 const active = activeGrupo === g.slug;
                 const vis = GRUPOS_VISUAL[g.slug];
                 const pct =
-                  vereador.producao.total_materias > 0
-                    ? (count / vereador.producao.total_materias) * 100
-                    : 0;
+                  vereador.producao.total_materias > 0 ? (count / vereador.producao.total_materias) * 100 : 0;
                 return (
                   <button
                     key={g.slug}
@@ -453,9 +495,7 @@ export function VereadorPerfilPage() {
                       >
                         {formatNumber(count)}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                        {formatPercent(pct)}
-                      </span>
+                      <span className="font-mono text-[11px] text-slate-500 tabular-nums">{formatPercent(pct)}</span>
                     </div>
                   </button>
                 );
@@ -474,10 +514,7 @@ export function VereadorPerfilPage() {
                     aria-hidden="true"
                   />
                   <span>{activeGrupoMeta?.titulo}</span>
-                  <span
-                    className="font-mono text-mono-md tabular-nums"
-                    style={{ color: activeVis.textColor }}
-                  >
+                  <span className="font-mono text-mono-md tabular-nums" style={{ color: activeVis.textColor }}>
                     ({formatNumber(propostasDoGrupo.length)})
                   </span>
                 </h3>
@@ -514,11 +551,9 @@ export function VereadorPerfilPage() {
                   </div>
                 ) : (
                   propostasDoGrupo.slice(0, propLimit).map((item) => {
-                    const sit =
-                      activeGrupo === 'propostas_lei' || activeGrupo === 'homenagens'
-                        ? situacaoMeta(item.situacao)
-                        : null;
+                    const sit = situacaoMeta(item.situacao);
                     const tSimp = tipoSimples(item.sigla);
+                    const detalheUrl = `/propostas/${item.id}?grupo=${activeGrupo}`;
                     return (
                       <article
                         key={item.id}
@@ -526,10 +561,7 @@ export function VereadorPerfilPage() {
                       >
                         <div className="flex flex-col gap-1.5 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 text-mono-sm font-mono text-slate-500">
-                            <span
-                              className="font-label font-semibold"
-                              style={{ color: activeVis.textColor }}
-                            >
+                            <span className="font-label font-semibold" style={{ color: activeVis.textColor }}>
                               {tSimp.label}
                             </span>
                             <span className="text-slate-300">·</span>
@@ -539,34 +571,30 @@ export function VereadorPerfilPage() {
                             {item.bairro && (
                               <>
                                 <span className="text-slate-300">·</span>
-                                <span className="text-blue-700 font-label inline-flex items-center gap-0.5">
+                                <Link
+                                  to={`/bairros?q=${encodeURIComponent(item.bairro)}`}
+                                  className="text-blue-700 font-label inline-flex items-center gap-0.5 hover:underline"
+                                >
                                   <MapPin className="w-3 h-3" />
                                   {item.bairro}
-                                </span>
+                                </Link>
                               </>
                             )}
                           </div>
                           <h4 className="font-headline text-title-md font-semibold text-slate-900">
-                            <a
-                              href={item.url_sapl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="hover:text-blue-700 hover:underline"
-                            >
+                            <Link to={detalheUrl} className="hover:text-blue-700 hover:underline">
                               {item.titulo}
-                            </a>
+                            </Link>
                           </h4>
                           <p className="font-body text-body-sm text-slate-600 leading-relaxed">{item.ementa}</p>
                           <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                            <a
-                              href={item.url_sapl}
-                              target="_blank"
-                              rel="noreferrer"
+                            <Link
+                              to={detalheUrl}
                               className="inline-flex items-center gap-1 font-label text-label-sm font-semibold text-blue-700 hover:underline"
                             >
-                              <ExternalLink className="w-3 h-3" />
-                              Fonte oficial (SAPL)
-                            </a>
+                              <span>Ver detalhes</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
                             {item.pdf && (
                               <a
                                 href={item.pdf}
@@ -575,16 +603,23 @@ export function VereadorPerfilPage() {
                                 className="inline-flex items-center gap-1 font-label text-label-sm text-slate-500 hover:text-blue-700 hover:underline"
                               >
                                 <FileText className="w-3 h-3" />
-                                Documento PDF
+                                PDF
                               </a>
                             )}
+                            <a
+                              href={item.url_sapl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-label text-[11.5px] text-slate-400 hover:text-slate-700 hover:underline"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                              Fonte (SAPL)
+                            </a>
                           </div>
                         </div>
-                        {sit && (
-                          <div className="shrink-0">
-                            <Badge variant={sit.variant}>{sit.label}</Badge>
-                          </div>
-                        )}
+                        <div className="shrink-0">
+                          <Badge variant={sit.variant}>{sit.label}</Badge>
+                        </div>
                       </article>
                     );
                   })
@@ -603,49 +638,51 @@ export function VereadorPerfilPage() {
             )}
           </section>
 
+          {/* 2.5 GASTOS DE GABINETE (COTA PARLAMENTAR CMNat) */}
+          {gastoDetalhe && <VereadorGastosSection vereador={vereador} detalhe={gastoDetalhe} />}
+
           {/* 3. PRESENÇA NAS REUNIÕES */}
           <section
             id="presenca"
-            className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col gap-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
+            className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col gap-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)] scroll-mt-24"
           >
-            <div>
-              <h2 className="font-headline text-headline-md font-bold text-slate-950 flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-slate-700" />
-                Presença nas reuniões oficiais (2025–2026)
-              </h2>
-              <p className="font-body text-body-sm text-slate-600 mt-1">
-                Abertura:{' '}
-                <SourceNumber
-                  href={saplLinks.presencaRelatorio}
-                  className="font-semibold text-slate-900"
-                  iconClassName="w-3 h-3"
-                >
-                  {vereador.presenca.presente_abertura}/{vereador.presenca.sessoes_total} (
-                  {formatPercent(vereador.presenca.taxa_abertura_pct ?? 0)})
-                </SourceNumber>{' '}
-                · Hora da votação (Ordem do Dia):{' '}
-                <SourceNumber
-                  href={saplLinks.presencaRelatorio}
-                  className="font-semibold text-slate-900"
-                  iconClassName="w-3 h-3"
-                >
-                  {vereador.presenca.presente_ordem_dia}/{vereador.presenca.sessoes_ordem_dia_total ?? 211} (
-                  {formatPercent(vereador.presenca.taxa_ordem_dia_pct)})
-                </SourceNumber>{' '}
-                · Justificativas cadastradas no SAPL:{' '}
-                <SourceNumber
-                  href={saplLinks.presencaRelatorio}
-                  className="font-semibold text-slate-900"
-                  iconClassName="w-3 h-3"
-                >
-                  {vereador.presenca.justificativas_registradas} reuniões
-                </SourceNumber>
-                .
-              </p>
-              <p className="font-body text-[12px] text-slate-500 mt-1">
-                Nota: justificativas de ausência lidas em plenário e registradas apenas na Ata em PDF podem não aparecer
-                cadastradas nessa contagem do SAPL.
-              </p>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 className="font-headline text-headline-md font-bold text-slate-950 flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-slate-700" />
+                  Presença nas reuniões oficiais (2025–2026)
+                </h2>
+                <p className="font-body text-body-sm text-slate-600 mt-1">
+                  Abertura:{' '}
+                  <strong className="font-mono text-slate-900">
+                    {vereador.presenca.presente_abertura}/{vereador.presenca.sessoes_total} (
+                    {formatPercent(vereador.presenca.taxa_abertura_pct ?? 0)})
+                  </strong>{' '}
+                  · Hora da votação (Ordem do Dia):{' '}
+                  <strong className="font-mono text-slate-900">
+                    {vereador.presenca.presente_ordem_dia}/{vereador.presenca.sessoes_ordem_dia_total ?? 211} (
+                    {formatPercent(vereador.presenca.taxa_ordem_dia_pct)})
+                  </strong>{' '}
+                  · Justificativas cadastradas no SAPL:{' '}
+                  <strong className="font-mono text-slate-900">
+                    {vereador.presenca.justificativas_registradas} reuniões
+                  </strong>
+                  .
+                </p>
+                <p className="font-body text-[12px] text-slate-500 mt-1">
+                  Nota: justificativas de ausência lidas em plenário e registradas apenas na Ata em PDF podem não
+                  aparecer cadastradas nessa contagem do SAPL.
+                </p>
+              </div>
+              <a
+                href={saplLinks.presencaRelatorio}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-400 font-label text-[12px] text-slate-600 shrink-0 transition-colors"
+              >
+                <ExternalLink className="w-3 h-3" />
+                <span>Fonte oficial (SAPL)</span>
+              </a>
             </div>
 
             {((vereador.presenca.primeira_presenca && vereador.presenca.primeira_presenca > '2025-04-01') ||
@@ -668,13 +705,11 @@ export function VereadorPerfilPage() {
             <div className="overflow-x-auto pb-2">
               <div className="min-w-[540px] flex items-end gap-2 h-36 pt-4">
                 {vereador.presenca.mensal.map((m) => (
-                  <a
+                  <Link
                     key={m.mes}
-                    href={saplLinks.presencaRelatorio}
-                    target="_blank"
-                    rel="noreferrer"
+                    to={`/sessoes?mes=${m.mes}`}
                     className="flex-1 flex flex-col items-center gap-1.5 group"
-                    title={`${formatMonth(m.mes)}: ${m.presente} de ${m.total} reuniões (${m.pct}%) — abrir SAPL`}
+                    title={`${formatMonth(m.mes)}: ${m.presente} de ${m.total} reuniões (${m.pct}%) — ver sessões deste mês`}
                   >
                     <span className="font-mono text-[10px] text-slate-500 tabular-nums">
                       {m.presente}/{m.total}
@@ -686,7 +721,7 @@ export function VereadorPerfilPage() {
                       />
                     </div>
                     <span className="font-mono text-[10px] text-slate-500">{formatMonth(m.mes)}</span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -714,14 +749,19 @@ export function VereadorPerfilPage() {
                     >
                       <div className="flex flex-wrap items-center gap-2 min-w-0">
                         <SourceNumber
-                          href={saplLinks.sessaoPresenca(sessao.id)}
-                          title="Conferir lista de presença desta reunião no SAPL"
+                          to={`/sessoes/${sessao.id}`}
+                          title="Abrir detalhes, pauta e presença desta sessão"
                           className="font-mono text-mono-sm text-slate-500"
                           iconClassName="w-3 h-3"
                         >
                           {formatDate(sessao.data)}
                         </SourceNumber>
-                        <span className="font-medium text-slate-800 truncate">Reunião nº {sessao.numero}</span>
+                        <Link
+                          to={`/sessoes/${sessao.id}`}
+                          className="font-medium text-slate-800 hover:text-blue-700 hover:underline truncate"
+                        >
+                          Sessão nº {sessao.numero}
+                        </Link>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
@@ -757,26 +797,18 @@ export function VereadorPerfilPage() {
           </section>
 
           {/* 4. COMO VOTOU */}
-          <section id="votacoes" className="flex flex-col gap-4">
+          <section id="votacoes" className="flex flex-col gap-4 scroll-mt-24">
             <div>
               <h2 className="font-headline text-headline-md font-bold text-slate-950">Como votou</h2>
               <p className="font-body text-body-sm text-slate-600">
-                Na Câmara de Natal, as votações são simbólicas (sem painel individual para voto “Sim”). Mostramos os
-                votos contrários e abstenções registrados oficialmente e se o vereador estava presente na hora da
-                votação.
+                {votacoesFiltradas.counts.sim > 0
+                  ? 'Mostramos os votos nominais registrados no SAPL, além de votos contrários, abstenções e presença na hora da votação.'
+                  : 'Na Câmara de Natal, as votações em 2025–2026 são simbólicas (sem painel individual para voto “Sim”). Mostramos os votos contrários e abstenções registrados oficialmente e se o vereador estava presente na hora da votação.'}
               </p>
             </div>
 
             <div className="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible" role="tablist">
-              {(
-                [
-                  ['declarados', `Voto contra ou abstenção (${votacoesFiltradas.counts.declarados})`],
-                  ['contrario', `Votou Não (${votacoesFiltradas.counts.contrario})`],
-                  ['abstencao', `Abstenção (${votacoesFiltradas.counts.abstencao})`],
-                  ['presente', `Presente na votação (${votacoesFiltradas.counts.presente})`],
-                  ['ausente', `Ausente na votação (${votacoesFiltradas.counts.ausente})`],
-                ] as [VoteFilter, string][]
-              ).map(([key, label]) => (
+              {voteTabs.map(([key, label]) => (
                 <button
                   key={key}
                   type="button"
@@ -829,7 +861,7 @@ export function VereadorPerfilPage() {
           {/* 5. COMISSÕES E BIOGRAFIA OFICIAL */}
           <section
             id="comissoes"
-            className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col gap-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
+            className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col gap-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)] scroll-mt-24"
           >
             <h2 className="font-headline text-headline-md font-bold text-slate-950 flex items-center gap-2">
               <Building2 className="w-5 h-5 text-slate-700" />

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "__str__": "Abertura da Sessão",
+    "link_detail_backend": "/sistema/sessao-plenaria/tipo-expediente/1",
+    "metadata": {},
+    "nome": "Abertura da Sessão",
+    "ordenacao": 1
+  },
+  {
+    "id": 2,
+    "__str__": "Apreciação da Ata da Sessão anterior",
+    "link_detail_backend": "/sistema/sessao-plenaria/tipo-expediente/2",
+    "metadata": {},
+    "nome": "Apreciação da Ata da Sessão anterior",
+    "ordenacao": 2
+  },
+  {
+    "id": 5,
+    "__str__": "Leitura de Matérias Legislativas: PL, PLC, PDL, PROC.",
+    "link_detail_backend": "/sistema/sessao-plenaria/tipo-expediente/5",
+    "metadata": {},
+    "nome": "Leitura de Matérias Legislativas: PL, PLC, PDL, PROC.",
+    "ordenacao": 3
+  },
+  {
+    "id": 4,
+    "__str__": "ofícios Lidos no Expediente",
+    "link_detail_backend": "/sistema/sessao-plenaria/tipo-expediente/4",
+    "metadata": {},
+    "nome": "ofícios Lidos no Expediente",
+    "ordenacao": 4
+  },
+  {
+    "id": 6,
+    "__str__": "Ciência em Plenário, nos termos do art. 198, §2º do Regimento Interno",
+    "link_detail_backend": "/sistema/sessao-plenaria/tipo-expediente/6",
+    "metadata": {},
+    "nome": "Ciência em Plenário, nos termos do art. 198, §2º do Regimento Interno",
+    "ordenacao": 5
+  },
+  {
+    "id": 3,
+    "__str__": "Requerimentos Lidos no Expediente",
+    "link_detail_backend": "/sistema/sessao-plenaria/tipo-expediente/3",
+    "metadata": {},
+    "nome": "Requerimentos Lidos no Expediente",
+    "ordenacao": 6
+  }
+]

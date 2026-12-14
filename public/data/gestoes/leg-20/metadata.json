@@ -1,6 +1,6 @@
 {
   "gestao_id": "leg-20",
-  "atualizado_em": "2026-12-12T19:59:38-03:00",
+  "atualizado_em": "2026-12-14T14:23:03-03:00",
   "fonte_oficial": "https://sapl.natal.rn.leg.br/api/",
   "portal_camara": "https://www.cmnat.rn.gov.br/",
   "nota_metodologica": "100% dados oficiais da API REST do SAPL da Câmara Municipal de Natal. Todas as propostas de 2025 e 2026 são classificadas com a mesma regra determinística em 5 grupos (Pedidos de melhoria nos bairros, Perguntas e cobranças, Homenagens, Propostas de lei e Outros). Votações simbólicas exibem placar oficial, observação literal da Câmara e lista de presença na Ordem do Dia.",
@@ -64,6 +64,13 @@
     "total_pares_repetidos_3plus": 442
   },
   "historico_sincronizacoes": [
+    {
+      "timestamp": "2026-12-14T14:23:03-03:00",
+      "sessoes": 219,
+      "materias": 16891,
+      "votacoes": 1886,
+      "divergentes_identificadas": "184/188"
+    },
     {
       "timestamp": "2026-12-12T19:59:38-03:00",
       "sessoes": 219,

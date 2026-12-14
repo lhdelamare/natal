@@ -8,6 +8,28 @@ export function formatPercent(n: number): string {
   return `${n.toFixed(1).replace('.', ',')}%`;
 }
 
+export function formatCurrency(n: number): string {
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(n || 0);
+}
+
+export function formatCurrencyCompact(n: number): string {
+  if (Math.abs(n) >= 1_000_000_000) {
+    return `R$ ${(n / 1_000_000_000).toFixed(2).replace('.', ',')} bi`;
+  }
+  if (Math.abs(n) >= 1_000_000) {
+    return `R$ ${(n / 1_000_000).toFixed(2).replace('.', ',')} mi`;
+  }
+  if (Math.abs(n) >= 1_000) {
+    return `R$ ${(n / 1_000).toFixed(1).replace('.', ',')} mil`;
+  }
+  return formatCurrency(n);
+}
+
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return '—';
   const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -80,11 +102,10 @@ export function tipoSimples(sigla: string): { label: string; explicacao: string 
     case 'PR':
       return { label: 'Decreto / Regra interna', explicacao: 'Decisão da Câmara ou título oficial' };
     case 'REQ':
-      return { label: 'Pedido para o bairro', explicacao: 'Pedido oficial enviado à Prefeitura' };
     case 'ID':
-      return { label: 'Sugestão à Prefeitura', explicacao: 'Sugestão formal de serviço ou obra' };
+      return { label: 'Pedido de serviço / providência', explicacao: 'Solicitação enviada à Prefeitura ou a secretarias' };
     case 'Moção':
-      return { label: 'Homenagem ou nota', explicacao: 'Voto de aplauso, pesar ou repúdio' };
+      return { label: 'Moção', explicacao: 'Manifestação formal de apoio, aplauso, pesar ou repúdio' };
     case 'EMEMD':
     case 'EMPPA':
     case 'EImp':
@@ -94,6 +115,8 @@ export function tipoSimples(sigla: string): { label: string; explicacao: string 
     case 'EMSU':
     case 'EMDS':
       return { label: 'Ajuste em projeto', explicacao: 'Altera trecho de uma proposta de lei' };
+    case 'PRC':
+      return { label: 'Parecer de comissão', explicacao: 'Análise técnica de vereadores sobre um projeto' };
     default:
       return { label: 'Documento legislativo', explicacao: 'Registro oficial no sistema da Câmara' };
   }
@@ -126,4 +149,36 @@ export function resultadoVotacaoVariant(
   if (natureza === 'A') return 'success';
   if (natureza === 'R') return 'error';
   return 'neutral';
+}
+
+export function resolveSessaoStatus(s: {
+  status?: string;
+  iniciada?: boolean | null;
+  finalizada?: boolean | null;
+  data?: string | null;
+  presentes_sessao: number[];
+  presentes_ordem_dia: number[];
+  ata_pdf: string | null;
+}): 'agendada' | 'em_andamento' | 'nao_iniciada' | 'realizada' {
+  const today = new Date();
+  const y = today.getFullYear();
+  const m = String(today.getMonth() + 1).padStart(2, '0');
+  const d = String(today.getDate()).padStart(2, '0');
+  const todayIso = `${y}-${m}-${d}`;
+
+  const temPresenca = s.presentes_sessao.length > 0 || s.presentes_ordem_dia.length > 0;
+  if (s.data && s.data > todayIso && !temPresenca && !s.ata_pdf) {
+    return 'agendada';
+  }
+  if (s.iniciada === false && s.finalizada === false && !temPresenca && !s.ata_pdf) {
+    if (s.data && s.data >= todayIso) return 'agendada';
+    return 'nao_iniciada';
+  }
+  if (s.data === todayIso && s.iniciada === true && s.finalizada === false) {
+    return 'em_andamento';
+  }
+  if (s.status === 'agendada' || s.status === 'em_andamento' || s.status === 'nao_iniciada' || s.status === 'realizada') {
+    return s.status;
+  }
+  return 'realizada';
 }

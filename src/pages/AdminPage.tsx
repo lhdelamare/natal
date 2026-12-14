@@ -162,8 +162,8 @@ export function AdminPage() {
                 Atualização Incremental (2026)
               </h3>
               <p className="font-body text-body-sm text-slate-600 leading-relaxed">
-                Baixa tabelas de referência, novas sessões, presenças, votações e matérias de 2026 do SAPL e regenera
-                todos os JSONs do site mantendo 2025 em cache.
+                Baixa tabelas de referência, novas sessões, pautas, presenças, votações e matérias de 2026 do SAPL,
+                Cota Parlamentar da CMNat e Emendas (CGU/Transferegov), regenerando todos os JSONs do site.
               </p>
             </div>
             <button
@@ -192,8 +192,8 @@ export function AdminPage() {
               </div>
               <h3 className="font-headline text-title-lg font-bold text-slate-950">Coleta Completa da Gestão</h3>
               <p className="font-body text-body-sm text-slate-600 leading-relaxed">
-                Rebaixa integralmente todos os dados da 20ª Legislatura (2025 e 2026) na API oficial do SAPL, ideal para
-                auditorias mensais ou se houve retificação em atas antigas.
+                Rebaixa integralmente todos os dados da 20ª Legislatura (2025 e 2026) no SAPL, Transparência CMNat e
+                Emendas federais (CGU/Transferegov). Ideal para auditorias mensais.
               </p>
             </div>
             <button
@@ -299,8 +299,11 @@ export function AdminPage() {
               adminStatus?.files ?? [
                 { name: 'resumo.json', sizeKb: 64, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/resumo.json' },
                 { name: 'vereadores.json', sizeKb: 98, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/vereadores.json' },
-                { name: 'sessoes.json', sizeKb: 148, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/sessoes.json' },
-                { name: 'votacoes.json', sizeKb: 2026, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/votacoes.json' },
+                { name: 'sessoes.json', sizeKb: 1935, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/sessoes.json' },
+                { name: 'votacoes.json', sizeKb: 2266, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/votacoes.json' },
+                { name: 'emendas.json', sizeKb: 3443, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/emendas.json' },
+                { name: 'gastos.json', sizeKb: 127, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/gastos.json' },
+                { name: 'gastos_detalhe.json', sizeKb: 1776, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/gastos_detalhe.json' },
                 { name: 'pedidos_repetidos.json', sizeKb: 1380, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/pedidos_repetidos.json' },
                 { name: 'grupos/melhorias_bairros.json', sizeKb: 5765, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/grupos/melhorias_bairros.json' },
                 { name: 'grupos/perguntas_cobrancas.json', sizeKb: 457, updatedAt: metadata?.atualizado_em ?? '', url: '/data/gestoes/leg-20/grupos/perguntas_cobrancas.json' },

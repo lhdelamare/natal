@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -25,7 +26,6 @@ import { saplLinks } from '../lib/saplLinks';
 import type { GrupoSlug, PropostaItem, ResumoData, Vereador } from '../types/dados';
 import { Badge } from '../components/Badge';
 import { RegraClassificacaoBox } from '../components/RegraClassificacaoBox';
-import { SourceNumber } from '../components/SourceNumber';
 
 const PAGE_SIZE = 20;
 const VALID_GRUPOS: GrupoSlug[] = [
@@ -123,7 +123,7 @@ export function ProjetosPage() {
     const autorNum = autor !== 'todos' ? Number(autor) : null;
     for (const item of items) {
       if (ano !== 'todos' && String(item.ano) !== ano) continue;
-      if (grupo === 'propostas_lei' && situacao !== 'todos' && item.situacao !== situacao) continue;
+      if (situacao !== 'todos' && item.situacao !== situacao) continue;
       if (bairro !== 'todos' && item.bairro !== bairro) continue;
       if (autorNum && !item.autores_parl_ids.includes(autorNum)) continue;
       if (q) {
@@ -133,7 +133,25 @@ export function ProjetosPage() {
       counts.set(item.tema, (counts.get(item.tema) ?? 0) + 1);
     }
     return counts;
-  }, [items, ano, grupo, situacao, bairro, autor, qParam]);
+  }, [items, ano, situacao, bairro, autor, qParam]);
+
+  const situacaoCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    const q = normalizeText(qParam);
+    const autorNum = autor !== 'todos' ? Number(autor) : null;
+    for (const item of items) {
+      if (tema !== 'todos' && item.tema !== tema) continue;
+      if (ano !== 'todos' && String(item.ano) !== ano) continue;
+      if (bairro !== 'todos' && item.bairro !== bairro) continue;
+      if (autorNum && !item.autores_parl_ids.includes(autorNum)) continue;
+      if (q) {
+        const hay = normalizeText(`${item.titulo} ${item.ementa} ${item.autores_nomes.join(' ')} ${item.bairro ?? ''}`);
+        if (!hay.includes(q)) continue;
+      }
+      counts.set(item.situacao, (counts.get(item.situacao) ?? 0) + 1);
+    }
+    return counts;
+  }, [items, tema, ano, bairro, autor, qParam]);
 
   const filteredItems = useMemo(() => {
     const q = normalizeText(qParam);
@@ -141,7 +159,7 @@ export function ProjetosPage() {
     return items.filter((item) => {
       if (tema !== 'todos' && item.tema !== tema) return false;
       if (ano !== 'todos' && String(item.ano) !== ano) return false;
-      if (grupo === 'propostas_lei' && situacao !== 'todos' && item.situacao !== situacao) return false;
+      if (situacao !== 'todos' && item.situacao !== situacao) return false;
       if (bairro !== 'todos' && item.bairro !== bairro) return false;
       if (autorNum && !item.autores_parl_ids.includes(autorNum)) return false;
       if (q) {
@@ -150,7 +168,7 @@ export function ProjetosPage() {
       }
       return true;
     });
-  }, [items, tema, ano, grupo, situacao, bairro, autor, qParam]);
+  }, [items, tema, ano, situacao, bairro, autor, qParam]);
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -187,9 +205,7 @@ export function ProjetosPage() {
 
           {/* Os 5 grupos */}
           <div className="flex flex-col gap-2">
-            <h2 className="font-label text-[11px] uppercase tracking-wider text-slate-500">
-              Grupo de proposta
-            </h2>
+            <h2 className="font-label text-[11px] uppercase tracking-wider text-slate-500">Grupo de proposta</h2>
             <div className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
               {gruposCatalogo.map((g) => {
                 const vis = GRUPOS_VISUAL[g.slug];
@@ -221,6 +237,42 @@ export function ProjetosPage() {
                     >
                       {formatNumber(g.total)}
                     </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Situação (disponível em TODOS os 5 grupos) */}
+          <div className="flex flex-col gap-2">
+            <h2 className="font-label text-[11px] uppercase tracking-wider text-slate-500">Situação</h2>
+            <div className="flex flex-wrap lg:flex-col gap-1.5">
+              {(
+                [
+                  ['todos', 'Todas as situações'],
+                  ['aprovado', 'Aprovado'],
+                  ['tramitacao', 'Em análise'],
+                  ['concluido', 'Encerrado'],
+                  ['rejeitado_vetado', 'Não aprovado / Vetado'],
+                ] as const
+              ).map(([key, label]) => {
+                const cnt = key === 'todos' ? items.length : (situacaoCounts.get(key) ?? 0);
+                if (key !== 'todos' && cnt === 0 && situacao !== key) return null;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => updateParam('situacao', key)}
+                    className={`text-left px-3.5 py-2 rounded-full border font-label text-label-sm flex items-center justify-between gap-2 transition-colors ${
+                      situacao === key
+                        ? 'border-slate-900 bg-slate-900 text-white'
+                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400'
+                    }`}
+                  >
+                    <span>{label}</span>
+                    {key !== 'todos' && (
+                      <span className="font-mono text-[11px] opacity-80 tabular-nums">{formatNumber(cnt)}</span>
+                    )}
                   </button>
                 );
               })}
@@ -264,37 +316,6 @@ export function ProjetosPage() {
               })}
             </div>
           </div>
-
-          {/* Situação (para Propostas de Lei) */}
-          {grupo === 'propostas_lei' && (
-            <div className="flex flex-col gap-2">
-              <h2 className="font-label text-[11px] uppercase tracking-wider text-slate-500">Situação</h2>
-              <div className="flex flex-wrap lg:flex-col gap-1.5">
-                {(
-                  [
-                    ['todos', 'Todas'],
-                    ['aprovado', 'Aprovado'],
-                    ['tramitacao', 'Em análise'],
-                    ['rejeitado_vetado', 'Não aprovado / Vetado'],
-                    ['concluido', 'Encerrado'],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => updateParam('situacao', key)}
-                    className={`text-left px-3.5 py-2 rounded-full border font-label text-label-sm transition-colors ${
-                      situacao === key
-                        ? 'border-slate-900 bg-slate-900 text-white'
-                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Ano, Vereador, Bairro */}
           <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
@@ -375,7 +396,7 @@ export function ProjetosPage() {
 
         {/* LISTA PRINCIPAL */}
         <div className="lg:col-span-9 flex flex-col gap-5 min-w-0">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-slate-200/80">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-200/80">
             <div className="flex flex-col gap-1">
               <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg font-bold tracking-tight text-slate-950 flex items-center gap-2.5">
                 <span
@@ -387,14 +408,20 @@ export function ProjetosPage() {
               </h1>
               <p className="font-body text-body-md text-slate-600 max-w-2xl">{activeGrupoMeta?.resumo}</p>
             </div>
-            <SourceNumber
-              href={activeGrupoMeta?.url_sapl ?? saplLinks.materiasTodas}
-              title="Conferir este acervo no SAPL oficial"
-              className="font-mono text-mono-sm text-slate-500 shrink-0"
-              iconClassName="w-3.5 h-3.5"
-            >
-              {formatNumber(filteredItems.length)} propostas
-            </SourceNumber>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <span className="font-mono text-mono-sm text-slate-600 tabular-nums">
+                {formatNumber(filteredItems.length)} propostas
+              </span>
+              <a
+                href={activeGrupoMeta?.url_sapl ?? saplLinks.materiasTodas}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-400 font-label text-[12px] text-slate-600 transition-colors"
+              >
+                <ExternalLink className="w-3 h-3" />
+                <span>Fonte oficial (SAPL)</span>
+              </a>
+            </div>
           </div>
 
           {gruposCatalogo.length > 0 && <RegraClassificacaoBox grupos={gruposCatalogo} />}
@@ -446,11 +473,9 @@ export function ProjetosPage() {
                 </div>
               ) : (
                 pageItems.map((item) => {
-                  const sit =
-                    grupo === 'propostas_lei' || grupo === 'homenagens'
-                      ? situacaoMeta(item.situacao)
-                      : null;
+                  const sit = situacaoMeta(item.situacao);
                   const tSimp = tipoSimples(item.sigla);
+                  const detalheUrl = `/propostas/${item.id}?grupo=${grupo}`;
                   return (
                     <article
                       key={item.id}
@@ -481,14 +506,9 @@ export function ProjetosPage() {
                         </div>
 
                         <h2 className="font-headline text-title-lg font-bold text-slate-900">
-                          <a
-                            href={item.url_sapl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="hover:text-blue-700 hover:underline"
-                          >
+                          <Link to={detalheUrl} className="hover:text-blue-700 hover:underline">
                             {item.titulo}
-                          </a>
+                          </Link>
                         </h2>
 
                         <p className="font-body text-body-md text-slate-600 max-w-prose leading-relaxed">
@@ -527,26 +547,23 @@ export function ProjetosPage() {
                           )}
 
                           {item.ultima_votacao && (
-                            <SourceNumber
-                              href={item.url_sapl}
-                              title="Conferir resultado da votação no SAPL"
-                              className="font-mono text-label-sm text-emerald-700 font-semibold"
-                              iconClassName="w-3 h-3"
+                            <Link
+                              to={`${detalheUrl}#votacoes`}
+                              className="font-mono text-label-sm text-emerald-700 font-semibold hover:underline"
                             >
                               Placar: {item.ultima_votacao.sim} Sim / {item.ultima_votacao.nao} Não
                               {item.ultima_votacao.abstencoes > 0 ? ` / ${item.ultima_votacao.abstencoes} Abst.` : ''}
-                            </SourceNumber>
+                            </Link>
                           )}
 
-                          <a
-                            href={item.url_sapl}
-                            target="_blank"
-                            rel="noreferrer"
+                          <Link
+                            to={detalheUrl}
                             className="inline-flex items-center gap-1 font-label text-label-sm font-semibold text-blue-700 hover:underline"
                           >
-                            <ExternalLink className="w-3 h-3" />
-                            Fonte oficial (SAPL)
-                          </a>
+                            <span>Ver detalhes</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
+
                           {item.pdf && (
                             <a
                               href={item.pdf}
@@ -555,17 +572,25 @@ export function ProjetosPage() {
                               className="inline-flex items-center gap-1 font-label text-label-sm text-slate-500 hover:text-blue-700 hover:underline"
                             >
                               <FileText className="w-3 h-3" />
-                              PDF original
+                              PDF
                             </a>
                           )}
+
+                          <a
+                            href={item.url_sapl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-label text-[11.5px] text-slate-400 hover:text-slate-700 hover:underline"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            Fonte (SAPL)
+                          </a>
                         </div>
                       </div>
 
-                      {sit && (
-                        <div className="shrink-0">
-                          <Badge variant={sit.variant}>{sit.label}</Badge>
-                        </div>
-                      )}
+                      <div className="shrink-0">
+                        <Badge variant={sit.variant}>{sit.label}</Badge>
+                      </div>
                     </article>
                   );
                 })

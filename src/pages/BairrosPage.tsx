@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -17,7 +18,7 @@ import {
   loadResumo,
   loadVereadores,
 } from '../lib/dataLoader';
-import { formatDate, formatNumber, normalizeText } from '../lib/format';
+import { formatDate, formatNumber, normalizeText, situacaoMeta } from '../lib/format';
 import { saplLinks } from '../lib/saplLinks';
 import type { PedidoRepetidoGrupo, PropostaItem, ResumoData, Vereador } from '../types/dados';
 import { AvisoPedidoRepetido } from '../components/AvisoPedidoRepetido';
@@ -518,94 +519,105 @@ export function BairrosPage() {
           </div>
 
           <div className="bg-white border border-slate-200/90 rounded-3xl divide-y divide-slate-100 overflow-hidden shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-            {pedPageItems.map((item) => (
+            {pedPageItems.map((item) => {
+              const sit = situacaoMeta(item.situacao);
+              const detalheUrl = `/propostas/${item.id}?grupo=melhorias_bairros`;
+              return (
               <article
                 key={item.id}
-                className="p-4 sm:p-5 flex flex-col gap-1.5 hover:bg-slate-50/70 transition-colors"
+                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 hover:bg-slate-50/70 transition-colors"
               >
-                <div className="flex flex-wrap items-center gap-2 text-mono-sm font-mono text-slate-500">
-                  <span>{formatDate(item.data)}</span>
-                  {item.tipo_pedido_label && (
-                    <>
-                      <span className="text-slate-300">·</span>
-                      <Badge variant="neutral" dot={false}>
-                        {item.tipo_pedido_label}
-                      </Badge>
-                    </>
-                  )}
-                  {item.bairro && (
-                    <>
-                      <span className="text-slate-300">·</span>
-                      <span className="font-label text-blue-700 font-semibold">{item.bairro}</span>
-                    </>
-                  )}
-                </div>
+                <div className="flex flex-col gap-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 text-mono-sm font-mono text-slate-500">
+                    <span>{formatDate(item.data)}</span>
+                    {item.tipo_pedido_label && (
+                      <>
+                        <span className="text-slate-300">·</span>
+                        <Badge variant="neutral" dot={false}>
+                          {item.tipo_pedido_label}
+                        </Badge>
+                      </>
+                    )}
+                    {item.bairro && (
+                      <>
+                        <span className="text-slate-300">·</span>
+                        <span className="font-label text-blue-700 font-semibold">{item.bairro}</span>
+                      </>
+                    )}
+                  </div>
 
-                <h3 className="font-headline text-title-md font-semibold text-slate-900">
-                  <a
-                    href={item.url_sapl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-blue-700 hover:underline"
-                  >
-                    {item.titulo}
-                  </a>
-                </h3>
+                  <h3 className="font-headline text-title-md font-semibold text-slate-900">
+                    <Link to={detalheUrl} className="hover:text-blue-700 hover:underline">
+                      {item.titulo}
+                    </Link>
+                  </h3>
 
-                <p className="font-body text-body-sm text-slate-600 max-w-prose leading-relaxed">{item.ementa}</p>
+                  <p className="font-body text-body-sm text-slate-600 max-w-prose leading-relaxed">{item.ementa}</p>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-body text-body-sm text-slate-500">
-                  {item.autores_nomes.length > 0 && (
-                    <span>
-                      Quem pediu:{' '}
-                      {item.autores_parl_ids.length > 0 ? (
-                        item.autores_parl_ids.map((pid, idx) => {
-                          const v = vereadoresMap.get(pid);
-                          return (
-                            <span key={pid}>
-                              {idx > 0 && ', '}
-                              {v ? (
-                                <Link
-                                  to={`/vereadores/${pid}`}
-                                  className="text-blue-700 hover:underline font-semibold"
-                                >
-                                  {v.nome} ({v.partido})
-                                </Link>
-                              ) : (
-                                item.autores_nomes[idx] ?? ''
-                              )}
-                            </span>
-                          );
-                        })
-                      ) : (
-                        <strong className="font-medium text-slate-900">{item.autores_nomes.join(', ')}</strong>
-                      )}
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-body text-body-sm text-slate-500">
+                    {item.autores_nomes.length > 0 && (
+                      <span>
+                        Quem pediu:{' '}
+                        {item.autores_parl_ids.length > 0 ? (
+                          item.autores_parl_ids.map((pid, idx) => {
+                            const v = vereadoresMap.get(pid);
+                            return (
+                              <span key={pid}>
+                                {idx > 0 && ', '}
+                                {v ? (
+                                  <Link
+                                    to={`/vereadores/${pid}`}
+                                    className="text-blue-700 hover:underline font-semibold"
+                                  >
+                                    {v.nome} ({v.partido})
+                                  </Link>
+                                ) : (
+                                  item.autores_nomes[idx] ?? ''
+                                )}
+                              </span>
+                            );
+                          })
+                        ) : (
+                          <strong className="font-medium text-slate-900">{item.autores_nomes.join(', ')}</strong>
+                        )}
+                      </span>
+                    )}
 
-                  <a
-                    href={item.url_sapl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-label text-label-sm font-semibold text-blue-700 hover:underline"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                    Fonte oficial (SAPL)
-                  </a>
-                  {item.pdf && (
+                    <Link
+                      to={detalheUrl}
+                      className="inline-flex items-center gap-1 font-label text-label-sm font-semibold text-blue-700 hover:underline"
+                    >
+                      <span>Ver detalhes</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                    {item.pdf && (
+                      <a
+                        href={item.pdf}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-label text-label-sm text-slate-500 hover:text-blue-700 hover:underline"
+                      >
+                        <FileText className="w-3 h-3" />
+                        PDF
+                      </a>
+                    )}
                     <a
-                      href={item.pdf}
+                      href={item.url_sapl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-label text-label-sm text-slate-500 hover:text-blue-700 hover:underline"
+                      className="inline-flex items-center gap-1 font-label text-[11.5px] text-slate-400 hover:text-slate-700 hover:underline"
                     >
-                      <FileText className="w-3 h-3" />
-                      PDF original
+                      <ExternalLink className="w-3 h-3" />
+                      Fonte (SAPL)
                     </a>
-                  )}
+                  </div>
+                </div>
+                <div className="shrink-0">
+                  <Badge variant={sit.variant}>{sit.label}</Badge>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {pedidosDoLocalFiltrados.length > PED_PAGE_SIZE && (

@@ -1,9 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ChevronRight, Info } from 'lucide-react';
 import type { Vereador } from '../types/dados';
-import { formatDate, formatNumber } from '../lib/format';
+import { formatCurrencyCompact, formatDate, formatMonth, formatNumber } from '../lib/format';
 import { GRUPOS_ORDER, GRUPOS_VISUAL, partyHeaderBg } from '../lib/grupoColors';
-import { saplLinks } from '../lib/saplLinks';
 import { Avatar } from './Avatar';
 import { SourceNumber } from './SourceNumber';
 
@@ -11,13 +11,7 @@ interface VereadorCardProps {
   vereador: Vereador;
 }
 
-function PresenceRing({
-  pct,
-  justPct,
-}: {
-  pct: number;
-  justPct: number;
-}) {
+function PresenceRing({ pct, justPct }: { pct: number; justPct: number }) {
   const size = 60;
   const stroke = 5.5;
   const radius = (size - stroke) / 2;
@@ -31,16 +25,7 @@ function PresenceRing({
   return (
     <div className="relative w-[60px] h-[60px] shrink-0 flex items-center justify-center">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        {/* Track */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="#E8ECF1"
-          strokeWidth={stroke}
-        />
-        {/* Justificadas (âmbar discreto) */}
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#E8ECF1" strokeWidth={stroke} />
         {clampedJust > 0 && (
           <circle
             cx={size / 2}
@@ -54,7 +39,6 @@ function PresenceRing({
             strokeLinecap="butt"
           />
         )}
-        {/* Presença (grafite escuro nítido, sem cor de julgamento) */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -74,22 +58,47 @@ function PresenceRing({
 }
 
 export function VereadorCard({ vereador: v }: VereadorCardProps) {
+  const [showTip, setShowTip] = useState(false);
   const headerBg = partyHeaderBg(v.partido);
-  const totalOrdOd = v.presenca.sessoes_ordem_dia_total ?? 211;
+  const totalOrdOd = v.presenca.sessoes_ordem_dia_total ?? v.presenca.sessoes_total;
   const justPct = totalOrdOd > 0 ? (v.presenca.justificativas_registradas / totalOrdOd) * 100 : 0;
   const semReg = Math.max(0, totalOrdOd - v.presenca.presente_ordem_dia - v.presenca.justificativas_registradas);
 
   const totalProps = Math.max(v.producao.total_materias, 1);
 
+  const isPeriodoParcial =
+    Boolean(v.presenca.primeira_presenca && v.presenca.primeira_presenca > '2025-04-01') ||
+    Boolean(!v.ativo && v.presenca.ultima_presenca);
+  const mesesSem = v.presenca.meses_sem_presenca ?? 0;
+
+  const shortYm = (iso: string | null | undefined) => (iso ? formatMonth(iso.slice(0, 7)) : '');
+  const rangeCurto = (() => {
+    const ini = shortYm(v.presenca.primeira_presenca);
+    const fim = shortYm(v.presenca.ultima_presenca);
+    if (!ini && !fim) return '';
+    if (ini === fim) return ini;
+    return `${ini}–${fim}`;
+  })();
+
+  const avisoParcialTitle = isPeriodoParcial
+    ? `Período parcial: presenças registradas de ${formatDate(v.presenca.primeira_presenca)} a ${formatDate(v.presenca.ultima_presenca)} (posse tardia, suplência ou afastamento; o % divide por todas as reuniões do mandato).`
+    : mesesSem >= 2
+      ? `Período sem registro: ${mesesSem} meses sem presença no SAPL (possível licença ou afastamento temporário; o % divide por todas as reuniões do mandato).`
+      : '';
+
+  const avisoBadgeLabel = !v.ativo
+    ? `Afastado${rangeCurto ? ` · ${rangeCurto}` : ''}`
+    : isPeriodoParcial
+      ? `Período parcial${rangeCurto ? ` · ${rangeCurto}` : ''}`
+      : mesesSem >= 2
+        ? `${mesesSem} meses s/ registro`
+        : null;
+
   return (
     <article className="bg-white border border-slate-200/90 rounded-[26px] shadow-[0_2px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_28px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col justify-between">
       <div>
-        {/* TOPO ESTILO CRACHÁ (com fenda superior + cor pastel do partido) */}
-        <div
-          style={{ backgroundColor: headerBg }}
-          className="px-5 pt-3.5 pb-4 flex flex-col gap-3.5"
-        >
-          {/* Fenda do crachá */}
+        {/* TOPO ESTILO CRACHÁ */}
+        <div style={{ backgroundColor: headerBg }} className="px-5 pt-3.5 pb-4 flex flex-col gap-3.5">
           <div className="w-11 h-1.5 rounded-full bg-white/85 mx-auto" aria-hidden="true" />
 
           <div className="flex items-center gap-3.5">
@@ -104,51 +113,69 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
             <div className="min-w-0 flex-1">
               <Link
                 to={`/vereadores/${v.id}`}
-                className="font-headline text-[21px] leading-tight font-bold text-slate-900 hover:text-blue-700 transition-colors block"
+                title={v.nome}
+                className="font-headline text-[20px] leading-tight font-bold text-slate-900 hover:text-blue-700 transition-colors block truncate"
               >
                 {v.nome}
               </Link>
-              <p className="font-body text-[12px] text-slate-600 truncate mt-0.5">
-                {v.nome_completo}
-              </p>
+              <p className="font-body text-[12px] text-slate-600 truncate mt-0.5">{v.nome_completo}</p>
             </div>
           </div>
 
-          {/* Pílulas de partido e cargo */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-label text-[11px] font-bold tracking-wide uppercase">
+          {/* Pílulas em 1 linha fixa com tooltip instantâneo para período parcial/afastado */}
+          <div className="relative flex items-center gap-1.5 min-w-0">
+            <span className="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-label text-[11px] font-bold tracking-wide uppercase">
               {v.partido}
             </span>
             {v.cargo_mesa && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/90 text-slate-800 border border-slate-200/80 font-label text-[11px] font-semibold">
+              <span className="truncate inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/90 text-slate-800 border border-slate-200/80 font-label text-[11px] font-semibold">
                 {v.cargo_mesa}
               </span>
             )}
-            {!v.ativo && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/90 text-slate-600 border border-slate-200 font-label text-[11px] font-semibold">
-                Licenciado / Afastado
-              </span>
+            {avisoBadgeLabel && (
+              <>
+                <button
+                  type="button"
+                  onMouseEnter={() => setShowTip(true)}
+                  onMouseLeave={() => setShowTip(false)}
+                  onFocus={() => setShowTip(true)}
+                  onBlur={() => setShowTip(false)}
+                  onClick={() => setShowTip((s) => !s)}
+                  aria-expanded={showTip}
+                  className="min-w-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50/95 hover:bg-amber-100 text-amber-900 border border-amber-300/80 font-label text-[11px] font-semibold transition-colors cursor-pointer"
+                >
+                  <Info className="w-3 h-3 shrink-0 text-amber-700" />
+                  <span className="truncate">{avisoBadgeLabel}</span>
+                </button>
+
+                {showTip && (
+                  <div
+                    role="tooltip"
+                    className="absolute left-0 right-0 top-full mt-2 z-30 rounded-xl bg-slate-900 text-white px-3.5 py-2.5 shadow-lg border border-slate-700/80 font-body text-[11.5px] leading-relaxed pointer-events-none"
+                  >
+                    {avisoParcialTitle || 'Vereador licenciado ou afastado do exercício no mandato atual.'}
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
 
         {/* CORPO BRANCO DO CRACHÁ */}
         <div className="px-5 pt-4 pb-3 flex flex-col gap-4">
-          {/* 1. Presença com anel SVG + links oficiais SAPL */}
+          {/* 1. Presença com anel SVG + links internos */}
           <div className="flex items-center gap-3.5">
-            <a
-              href={saplLinks.presencaRelatorio}
-              target="_blank"
-              rel="noreferrer"
-              title="Conferir relatório oficial de presença no SAPL"
+            <Link
+              to={`/vereadores/${v.id}#presenca`}
+              title={`Ver presença detalhada de ${v.nome}`}
               className="shrink-0 hover:scale-[1.03] transition-transform"
             >
               <PresenceRing pct={v.presenca.taxa_ordem_dia_pct} justPct={justPct} />
-            </a>
+            </Link>
             <div className="min-w-0 flex flex-col gap-0.5">
               <SourceNumber
-                href={saplLinks.presencaRelatorio}
-                title="Conferir presenças na Ordem do Dia no SAPL oficial"
+                to={`/vereadores/${v.id}#presenca`}
+                title={`Ver presenças de ${v.nome} na Ordem do Dia`}
                 className="font-body text-[14px] font-bold text-slate-900"
                 iconClassName="w-3.5 h-3.5"
               >
@@ -156,8 +183,8 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
               </SourceNumber>
               <p className="font-body text-[12px] text-slate-500 leading-snug">
                 <SourceNumber
-                  href={saplLinks.presencaRelatorio}
-                  title="Conferir presenças na abertura no SAPL"
+                  to={`/vereadores/${v.id}#presenca`}
+                  title={`Ver histórico de presença de ${v.nome}`}
                   className="text-slate-600"
                   iconClassName="w-3 h-3"
                 >
@@ -169,21 +196,12 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
             </div>
           </div>
 
-          {/* Aviso factual de licença/suplência quando aplicável */}
-          {((v.presenca.primeira_presenca && v.presenca.primeira_presenca > '2025-04-01') ||
-            (!v.ativo && v.presenca.ultima_presenca)) && (
-            <p className="font-body text-[11px] text-amber-900 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5 leading-snug">
-              Registros no SAPL de {formatDate(v.presenca.primeira_presenca)} a{' '}
-              {formatDate(v.presenca.ultima_presenca)} (o SAPL não informa datas de licença).
-            </p>
-          )}
-
-          {/* 2. Dois blocos cinza-suave arredondados (100% dados reais do SAPL) */}
+          {/* 2. Dois blocos cinza-suave arredondados */}
           <div className="grid grid-cols-2 gap-2.5">
             <div className="bg-slate-50 border border-slate-100 rounded-2xl px-3.5 py-2.5 flex flex-col">
               <SourceNumber
-                href={saplLinks.parlamentarTodasMaterias(v.autor_id, v.id)}
-                title={`Conferir todas as ${v.producao.total_materias} propostas de ${v.nome} no SAPL`}
+                to={`/vereadores/${v.id}#propostas`}
+                title={`Ver todas as ${v.producao.total_materias} propostas de ${v.nome}`}
                 className="font-headline text-[18px] font-bold text-slate-900"
                 iconClassName="w-3.5 h-3.5"
               >
@@ -194,8 +212,8 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
 
             <div className="bg-slate-50 border border-slate-100 rounded-2xl px-3.5 py-2.5 flex flex-col">
               <SourceNumber
-                href={saplLinks.parlamentarPorTipo(v.autor_id, v.id, 1)}
-                title={`Conferir propostas de lei de ${v.nome} no SAPL`}
+                to={`/vereadores/${v.id}?grupo=propostas_lei#propostas`}
+                title={`Ver propostas de lei de ${v.nome}`}
                 className="font-headline text-[18px] font-bold text-slate-900"
                 iconClassName="w-3.5 h-3.5"
               >
@@ -205,13 +223,12 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
             </div>
           </div>
 
-          {/* 3. O QUE PROPÔS ATÉ AGORA (barra proporcional colorida + 5 grupos clicáveis) */}
+          {/* 3. O QUE PROPÔS ATÉ AGORA */}
           <div className="flex flex-col gap-2.5 pt-1">
             <span className="font-label text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
               O que propôs até agora
             </span>
 
-            {/* Barra segmentada proporcional dos 5 grupos */}
             <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex gap-[2px]">
               {GRUPOS_ORDER.map((slug) => {
                 const count = v.producao.grupos?.[slug] ?? 0;
@@ -231,7 +248,6 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
               })}
             </div>
 
-            {/* Lista dos 5 grupos clicáveis (abre o grupo no perfil para ler proposta por proposta) */}
             <div className="flex flex-col divide-y divide-slate-100">
               {GRUPOS_ORDER.map((slug) => {
                 const vis = GRUPOS_VISUAL[slug];
@@ -264,7 +280,7 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
             </div>
           </div>
 
-          {/* 4. COMO VOTOU ATÉ AGORA (100% fiel ao dado oficial de Natal) */}
+          {/* 4. COMO VOTOU ATÉ AGORA */}
           <div className="flex flex-col gap-2 pt-1">
             <span className="font-label text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
               Como votou até agora
@@ -273,22 +289,20 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
             <div className="grid grid-cols-2 gap-2.5">
               <div className="bg-[#EAF7F0] rounded-2xl px-3.5 py-2.5 flex flex-col">
                 <SourceNumber
-                  href={saplLinks.sessoesGestao}
-                  title="Conferir presenças em votações no SAPL oficial"
+                  to={`/vereadores/${v.id}#votacoes`}
+                  title={`Ver votações em que ${v.nome} esteve presente`}
                   className="font-headline text-[19px] font-bold text-slate-900"
                   iconClassName="w-3.5 h-3.5 text-emerald-700"
                 >
                   {formatNumber(v.votacoes.presente_ordem_dia_votacoes)}
                 </SourceNumber>
-                <span className="font-body text-[11.5px] text-slate-600 leading-tight">
-                  votações presente
-                </span>
+                <span className="font-body text-[11.5px] text-slate-600 leading-tight">votações presente</span>
               </div>
 
               <div className="bg-[#FCEEEF] rounded-2xl px-3.5 py-2.5 flex flex-col">
                 <SourceNumber
-                  href={saplLinks.sessoesGestao}
-                  title="Conferir votos contrários e abstenções registrados em ata no SAPL"
+                  to={`/vereadores/${v.id}#votacoes`}
+                  title={`Ver votos contrários e abstenções de ${v.nome}`}
                   className="font-headline text-[19px] font-bold text-slate-900"
                   iconClassName="w-3.5 h-3.5 text-rose-700"
                 >
@@ -297,9 +311,7 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
                     não · {v.votacoes.abstencoes_declaradas} abst.
                   </span>
                 </SourceNumber>
-                <span className="font-body text-[11.5px] text-slate-600 leading-tight">
-                  registrados em ata
-                </span>
+                <span className="font-body text-[11.5px] text-slate-600 leading-tight">votos contra / abst.</span>
               </div>
             </div>
 
@@ -311,20 +323,54 @@ export function VereadorCard({ vereador: v }: VereadorCardProps) {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+
+          {/* 5. COTA PARLAMENTAR / GASTOS DE GABINETE (altura fixa em todos os cards) */}
+          {v.gastos ? (
+            <Link
+              to={`/vereadores/${v.id}#gastos`}
+              className="flex items-center justify-between gap-2 bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-200/80 rounded-2xl px-3.5 py-2.5 transition-colors group/gasto"
+            >
+              <div className="flex flex-col min-w-0">
+                <span className="font-label text-[10.5px] font-bold uppercase tracking-wider text-emerald-900/75">
+                  Cota parlamentar (2025–2026)
+                </span>
+                <span className="font-headline text-[16px] font-bold text-emerald-900 tabular-nums">
+                  {formatCurrencyCompact(v.gastos.total_geral)}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {v.gastos.posicao_ativos !== null && (
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-emerald-200 font-mono text-[11px] font-bold text-emerald-800">
+                    #{v.gastos.posicao_ativos}º
+                  </span>
+                )}
+                <ChevronRight className="w-4 h-4 text-emerald-700 group-hover/gasto:translate-x-0.5 transition-transform" />
+              </div>
+            </Link>
+          ) : (
+            <div className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 rounded-2xl px-3.5 py-2.5">
+              <div className="flex flex-col min-w-0">
+                <span className="font-label text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+                  Cota parlamentar (2025–2026)
+                </span>
+                <span className="font-body text-[13px] font-medium text-slate-500">
+                  Sem registros na Transparência
+                </span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* RODAPÉ DO CRACHÁ: LINK OFICIAL DA CÂMARA */}
+      {/* RODAPÉ DO CRACHÁ: PERFIL INTERNO COMPLETO */}
       <div className="px-5 py-3.5 mt-1 border-t border-slate-100 bg-slate-50/40">
-        <a
-          href={saplLinks.parlamentar(v.id)}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          to={`/vereadores/${v.id}`}
           className="inline-flex items-center gap-1.5 font-label text-[12.5px] font-semibold text-[#1D63DC] hover:underline"
         >
-          <span>Ficha oficial na Câmara, com foto e contato</span>
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+          <span>Ver ficha completa, gastos e contato</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
     </article>
   );

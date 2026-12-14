@@ -5,7 +5,8 @@ Fonte: https://sapl.natal.rn.leg.br/api/
 
 Modos:
   --mode=full         Coleta todas as tabelas de referência e todos os dados da 20ª Legislatura (2025-2026).
-  --mode=incremental  Atualiza tabelas de referência, sessões, presenças recentes e dados de 2026 (mais rápido).
+  --mode=incremental  Atualiza tabelas de referência, sessões, presenças recentes, pautas e dados de 2026 (mais rápido).
+  --mode=pautas       Atualiza apenas sessões, pautas (Ordem do Dia, Expediente) e matérias referenciadas.
 """
 
 import argparse
@@ -84,13 +85,92 @@ def load_existing(filename: str):
         return json.load(f)
 
 
+def coletar_expediente_e_referenciadas(sessoes_leg20: list, mode: str):
+    print("\n[Pautas Extras] Tipos de expediente, textos do expediente e matérias referenciadas...", flush=True)
+    tipos_exp = fetch_paginated("sessao/tipoexpediente/")
+    save_json("tipos_expediente.json", tipos_exp)
+
+    if mode == "incremental" and (OUT_DIR / "expediente_sessao_leg20.json").exists():
+        sids_to_fetch = sorted(s["id"] for s in sessoes_leg20 if (s.get("data_inicio") or "") >= "2026-01-01")
+    else:
+        sids_to_fetch = sorted(s["id"] for s in sessoes_leg20)
+
+    def _fetch_by_sessao(ep, sids):
+        rows = []
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            futs = {
+                ex.submit(fetch_paginated, ep, f"sessao_plenaria={sid}", 100, 1): sid
+                for sid in sids
+            }
+            for fut in as_completed(futs):
+                rows.extend(fut.result())
+        return rows
+
+    sids_set = set(sids_to_fetch)
+    new_exps = _fetch_by_sessao("sessao/expedientesessao/", sids_to_fetch)
+    if mode == "incremental" and (OUT_DIR / "expediente_sessao_leg20.json").exists():
+        old_exps = [r for r in load_existing("expediente_sessao_leg20.json") if r.get("sessao_plenaria") not in sids_set]
+        exp_sess = old_exps + new_exps
+    else:
+        exp_sess = new_exps
+    exp_sess.sort(key=lambda r: (r.get("sessao_plenaria", 0), r.get("tipo", 0), r.get("id", 0)))
+    save_json("expediente_sessao_leg20.json", exp_sess)
+
+    # ExpedienteMateria (caso a Câmara passe a registrar matérias no Expediente)
+    em_2025 = fetch_paginated("sessao/expedientemateria/", "data_ordem__year=2025")
+    em_2026 = fetch_paginated("sessao/expedientemateria/", "data_ordem__year=2026")
+    save_json("expediente_materia_2025_2026.json", em_2025 + em_2026)
+
+    # Matérias referenciadas em Ordem do Dia / Votações / Expediente que são de anos anteriores (ex.: 2023/2024)
+    known_ids = set()
+    for fname in ("materias_2025.json", "materias_2026.json"):
+        for m in load_existing(fname):
+            if m.get("id"):
+                known_ids.add(m["id"])
+
+    existing_ref = {m["id"]: m for m in load_existing("materias_referenciadas.json") if m.get("id")}
+    needed_ids = set()
+    for fname in ("ordem_dia_2025_2026.json", "registros_votacao_2025_2026.json", "expediente_materia_2025_2026.json"):
+        for row in load_existing(fname):
+            mid = row.get("materia")
+            if mid and mid not in known_ids and mid not in existing_ref:
+                needed_ids.add(mid)
+
+    if needed_ids:
+        print(f"  Baixando {len(needed_ids)} matérias de anos anteriores referenciadas em pautas/votações...", flush=True)
+
+        def _fetch_mat(mid):
+            try:
+                return fetch_json(f"{BASE_URL}materia/materialegislativa/{mid}/")
+            except Exception:
+                return None
+
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            futs = [ex.submit(_fetch_mat, mid) for mid in sorted(needed_ids)]
+            for fut in as_completed(futs):
+                m = fut.result()
+                if m and m.get("id"):
+                    existing_ref[m["id"]] = m
+
+    ref_list = sorted(existing_ref.values(), key=lambda m: m.get("id", 0))
+    save_json("materias_referenciadas.json", ref_list)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["full", "incremental"], default="full")
+    parser.add_argument("--mode", choices=["full", "incremental", "pautas"], default="full")
     args = parser.parse_args()
 
     t0 = time.time()
-    print(f"=== Iniciando coleta SAPL (modo: {args.mode}) ===", flush=True)
+    print(f"=== Iniciando coleta SAPL Natal (modo: {args.mode}) ===", flush=True)
+
+    if args.mode == "pautas":
+        sessoes = fetch_paginated("sessao/sessaoplenaria/")
+        save_json("sessoes_plenarias.json", sessoes)
+        sessoes_leg20 = [s for s in sessoes if s.get("legislatura") == 5]
+        coletar_expediente_e_referenciadas(sessoes_leg20, "full")
+        print(f"\nColeta pautas SAPL concluída em {time.time() - t0:.1f}s.", flush=True)
+        return
 
     print("\n[Etapa 1/5] Tabelas de referência e parlamentares...", flush=True)
     ref_jobs = [
@@ -125,7 +205,6 @@ def main():
 
     sessoes_leg20 = [s for s in sessoes if s.get("legislatura") == 5]
     if args.mode == "incremental" and (OUT_DIR / "presencas_sessao_leg20.json").exists():
-        # No modo incremental, rebaixa apenas sessões de 2026+ (ou novas sessões)
         sids_to_fetch = sorted(
             s["id"] for s in sessoes_leg20 if (s.get("data_inicio") or "") >= "2026-01-01"
         )
@@ -196,6 +275,8 @@ def main():
 
     mat_2026 = fetch_paginated("materia/materialegislativa/", "ano=2026")
     save_json("materias_2026.json", mat_2026)
+
+    coletar_expediente_e_referenciadas(sessoes_leg20, args.mode)
 
     print(f"\nColeta SAPL concluída em {time.time() - t0:.1f}s.", flush=True)
 

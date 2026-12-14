@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
+  Calendar,
   Database,
   ExternalLink,
   FileText,
   Home,
+  Landmark,
   MapPin,
   Scale,
   Search,
   Users,
+  Wallet,
 } from 'lucide-react';
 import { loadResumo, loadVereadores } from '../lib/dataLoader';
 import { formatDateTime, normalizeText } from '../lib/format';
@@ -22,9 +25,12 @@ interface LayoutProps {
 const NAV_ITEMS = [
   { to: '/', label: 'Início', icon: Home, end: true },
   { to: '/vereadores', label: 'Vereadores', icon: Users, end: false },
+  { to: '/gastos', label: 'Gastos', icon: Wallet, end: false },
+  { to: '/emendas', label: 'Emendas', icon: Landmark, end: false },
   { to: '/bairros', label: 'Bairros', icon: MapPin, end: false },
   { to: '/projetos', label: 'Propostas', icon: FileText, end: false },
   { to: '/votacoes', label: 'Votações', icon: Scale, end: false },
+  { to: '/sessoes', label: 'Reuniões', icon: Calendar, end: false },
 ];
 
 export function Layout({ children, updatedAt }: LayoutProps) {
@@ -99,17 +105,15 @@ export function Layout({ children, updatedAt }: LayoutProps) {
             </div>
           </Link>
 
-          {/* Mobile SAPL Quick Link */}
+          {/* Mobile Reuniões Quick Link */}
           <div className="flex items-center gap-2 lg:hidden">
-            <a
-              href="https://sapl.natal.rn.leg.br/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 font-label text-label-sm text-slate-700 transition-colors"
+            <Link
+              to="/sessoes"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 font-label text-label-sm text-slate-700 transition-colors"
             >
-              <span>SAPL</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Reuniões</span>
+            </Link>
           </div>
 
           {/* Rounded Pill Searchbar */}
@@ -218,7 +222,7 @@ export function Layout({ children, updatedAt }: LayoutProps) {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `px-3.5 py-2 rounded-full font-label text-label-md transition-colors ${
+                  `px-3 py-2 rounded-full font-label text-label-sm transition-colors ${
                     isActive
                       ? 'bg-slate-900 text-white'
                       : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
@@ -241,11 +245,16 @@ export function Layout({ children, updatedAt }: LayoutProps) {
           <div className="flex flex-col gap-1.5">
             <p className="font-headline text-label-lg font-bold text-slate-900 flex items-center gap-2">
               <Database className="w-4 h-4 text-slate-700" />
-              Radar Político Natal · Somente dados oficiais da Câmara Municipal de Natal
+              Radar Político Natal · Somente dados oficiais da Câmara Municipal do Natal
             </p>
             <p className="font-mono text-mono-sm text-slate-500 tabular-nums">
-              Sem notas, rankings subjetivos ou opiniões · Toque em qualquer número para abrir a fonte no SAPL
-              {updatedAt ? ` · Atualizado em ${formatDateTime(updatedAt)}` : ''}
+              Sem notas, rankings subjetivos ou opiniões · Navegue por todos os dados aqui ou consulte a fonte oficial
+              {updatedAt && (
+                <>
+                  <br />
+                  Atualizado em {formatDateTime(updatedAt)}
+                </>
+              )}
             </p>
           </div>
 
@@ -257,7 +266,16 @@ export function Layout({ children, updatedAt }: LayoutProps) {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-slate-800 border border-slate-200 hover:border-slate-400 font-label text-label-sm transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>Fonte oficial (SAPL)</span>
+              <span>SAPL oficial</span>
+            </a>
+            <a
+              href="https://www.cmnat.rn.gov.br/portal-da-transparencia"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-slate-800 border border-slate-200 hover:border-slate-400 font-label text-label-sm transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Transparência CMNat</span>
             </a>
           </div>
         </div>
@@ -268,7 +286,7 @@ export function Layout({ children, updatedAt }: LayoutProps) {
         aria-label="Navegação inferior"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 grid grid-cols-5 px-1 py-1"
       >
-        {NAV_ITEMS.map((item) => {
+        {NAV_ITEMS.slice(0, 5).map((item) => {
           const Icon = item.icon;
           return (
             <NavLink

@@ -1,0 +1,17 @@
+{
+  "coletado_em": "2026-12-14T17:16:51.553484+00:00",
+  "duracao_segundos": 6.9,
+  "fontes": {
+    "cgu_portal_transparencia": "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/emendas-parlamentares/EmendasParlamentares.zip",
+    "transferegov_especiais": "https://api.transferegov.gestao.gov.br/transferenciasespeciais",
+    "transparencia_rn_emendas": "https://transparencia.rn.gov.br/emendas-estado"
+  },
+  "contagens": {
+    "cgu_diretas": 75,
+    "cgu_favorecidos": 6970,
+    "cgu_parcerias": 106,
+    "cgu_planos_pix": 45,
+    "cgu_convenios": 59,
+    "transferegov_pix": 44
+  }
+}

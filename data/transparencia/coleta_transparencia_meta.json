@@ -1,0 +1,18 @@
+{
+  "coletado_em": "2026-12-14T17:18:10.061563+00:00",
+  "duracao_segundos": 15.8,
+  "fontes": {
+    "verbas_2025": "https://www.cmnat.rn.gov.br/verbas-2025",
+    "verbas_2026": "https://www.cmnat.rn.gov.br/verbas-2026",
+    "diarias_2025": "https://www.cmnat.rn.gov.br/assets/site/transparencia/diarias/RELACAO_DIARAS_CMNAT_2025_TRANSPARENCIA_29102025.xlsx",
+    "diarias_2026": "https://www.cmnat.rn.gov.br/assets/site/transparencia/diarias/Relacao_Diarias_2026_CMNAT.xlsx",
+    "portal_transparencia": "https://www.cmnat.rn.gov.br/portal-da-transparencia"
+  },
+  "nota_folha": "A Câmara Municipal de Natal publica a Cota Parlamentar (Verba Indenizatória) nota por nota e planilhas de Diárias e Passagens em seu site oficial. A folha nominal de salários e a lista nominal de assessores por gabinete não estão disponíveis em API aberta.",
+  "contagens": {
+    "verbas_2025": 2309,
+    "diarias_2025": 0,
+    "verbas_2026": 1803,
+    "diarias_2026": 0
+  }
+}

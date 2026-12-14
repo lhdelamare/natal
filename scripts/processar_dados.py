@@ -6,6 +6,7 @@ estruturados e 100% fiéis aos dados oficiais em public/data/gestoes/leg-20/.
 Classifica TODAS as propostas em 5 grupos simples com a mesma regra para todos os vereadores.
 """
 
+import html as html_lib
 import json
 import re
 import unicodedata
@@ -15,7 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "sapl"
+EMENDAS_DIR = ROOT / "data" / "emendas"
+TRANSP_DIR = ROOT / "data" / "transparencia"
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
+SAPL_BASE = "https://sapl.natal.rn.leg.br"
 GESTAO_ID = "leg-20"
 OUT_DIR = PUBLIC_DATA_DIR / "gestoes" / GESTAO_ID
 GRUPOS_DIR = OUT_DIR / "grupos"
@@ -192,9 +196,42 @@ def https_url(url):
     return url.replace("http://sapl.natal.rn.leg.br", "https://sapl.natal.rn.leg.br")
 
 
-def load_raw(name: str):
-    with open(RAW_DIR / name, encoding="utf-8") as f:
+def load_raw(name: str, optional: bool = False):
+    p = RAW_DIR / name
+    if not p.exists():
+        if optional:
+            return []
+        raise FileNotFoundError(p)
+    with open(p, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_emenda_raw(name: str):
+    p = EMENDAS_DIR / name
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_transp_raw(name: str):
+    p = TRANSP_DIR / name
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def clean_rich_text(raw: str) -> str:
+    if not raw:
+        return ""
+    txt = re.sub(r"<(br|p|div|li|tr|h[1-6])[^>]*>", "\n", raw, flags=re.IGNORECASE)
+    txt = re.sub(r"</(p|div|li|tr|h[1-6])>", "\n", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = html_lib.unescape(txt)
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in txt.splitlines()]
+    lines = [ln for ln in lines if ln]
+    return "\n".join(lines).strip()
 
 
 def classificar_grupo(sigla: str, ementa: str) -> str:
@@ -513,6 +550,626 @@ def clean_bio(bio: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def process_emendas_natal(
+    vereadores_out: list,
+    todas_mat: list,
+    autores_raw: dict,
+    autor_to_parl: dict,
+    now_iso: str,
+):
+    """Consolida emendas federais (CGU + Transferegov), municipais (SAPL Natal EImp/EMEMD) e referência estadual RN."""
+    cgu_fav = load_emenda_raw("cgu_favorecidos_natal.json")
+    cgu_diretas = load_emenda_raw("cgu_emendas_diretas_natal.json")
+    cgu_parcerias = load_emenda_raw("cgu_parcerias_natal.json")
+    cgu_planos_pix = load_emenda_raw("cgu_planos_pix_natal.json")
+    cgu_convenios = load_emenda_raw("cgu_convenios_natal.json")
+    tg_pix = load_emenda_raw("transferegov_pix_natal.json")
+
+    if not cgu_fav and not tg_pix:
+        return None, None, {}
+
+    repasses_clean = []
+    por_ano_map = defaultdict(lambda: {"ano": 0, "total_recebido": 0.0, "qtd_repasses": 0, "autores": set()})
+    total_geral = 0.0
+    total_25_26 = 0.0
+    total_2025 = 0.0
+    total_2026 = 0.0
+    qtd_25_26 = 0
+    autores_25_26_tot = defaultdict(lambda: {"autor": "", "total": 0.0, "qtd": 0})
+    areas_25_26_tot = defaultdict(float)
+    favs_25_26 = set()
+
+    for r in cgu_fav:
+        val = round(float(r.get("valor_recebido") or 0.0), 2)
+        if val <= 0:
+            continue
+        ano = int(r.get("ano") or 0)
+        mes = int(r.get("mes") or 0)
+        autor = (r.get("autor") or "Sem informação").strip()
+        funcao = (r.get("funcao") or "Não informada").strip()
+        fav = (r.get("favorecido") or "").strip()
+
+        total_geral += val
+        if ano:
+            pa = por_ano_map[ano]
+            pa["ano"] = ano
+            pa["total_recebido"] += val
+            pa["qtd_repasses"] += 1
+            if autor and autor != "Sem informação":
+                pa["autores"].add(autor)
+
+        if ano in (2025, 2026):
+            total_25_26 += val
+            qtd_25_26 += 1
+            if ano == 2025:
+                total_2025 += val
+            else:
+                total_2026 += val
+            if autor and autor != "Sem informação":
+                a_st = autores_25_26_tot[autor]
+                a_st["autor"] = autor
+                a_st["total"] += val
+                a_st["qtd"] += 1
+            areas_25_26_tot[funcao] += val
+            if fav:
+                favs_25_26.add(fav)
+
+        repasses_clean.append({
+            "codigo_emenda": r.get("codigo_emenda") or "",
+            "ano_emenda": int(r.get("ano_emenda") or ano),
+            "ano": ano,
+            "mes": mes,
+            "autor": autor,
+            "tipo": r.get("tipo") or "",
+            "funcao": funcao,
+            "subfuncao": r.get("subfuncao") or "",
+            "acao": r.get("acao") or "",
+            "favorecido": fav,
+            "natureza_juridica": r.get("natureza_juridica") or "",
+            "valor_recebido": val,
+        })
+
+    repasses_clean.sort(key=lambda x: (x["ano"], x["mes"], x["valor_recebido"]), reverse=True)
+    por_ano_list = [
+        {
+            "ano": ano,
+            "total_recebido": round(v["total_recebido"], 2),
+            "qtd_repasses": v["qtd_repasses"],
+            "qtd_autores": len(v["autores"]),
+        }
+        for ano, v in sorted(por_ano_map.items(), reverse=True)
+    ]
+
+    cgu_pix_by_plano = {}
+    cgu_pix_by_emenda = {}
+    for cp in cgu_planos_pix:
+        pa_raw = (cp.get("plano_acao") or "").split("/")[0].strip()
+        if pa_raw:
+            cgu_pix_by_plano.setdefault(pa_raw, []).append(cp)
+        ce = (cp.get("codigo_emenda") or "").strip()
+        if ce:
+            cgu_pix_by_emenda.setdefault(ce, []).append(cp)
+
+    pix_merged = []
+    seen_cod_plano = set()
+    for tp in tg_pix:
+        cod_pa = (tp.get("codigo_plano_acao") or "").strip()
+        cod_em_raw = (tp.get("codigo_emenda") or "").strip()
+        cod_em = cod_em_raw.split("-")[0].strip() if cod_em_raw else ""
+        seen_cod_plano.add(cod_pa)
+        matches = cgu_pix_by_plano.get(cod_pa) or cgu_pix_by_emenda.get(cod_em) or []
+        objetos = []
+        sit_pt = ""
+        for m in matches:
+            obj = (m.get("objeto") or "").strip()
+            if obj and obj not in objetos:
+                objetos.append(obj)
+            if not sit_pt and m.get("situacao_plano_trabalho"):
+                sit_pt = m["situacao_plano_trabalho"]
+
+        obj_cgu = " · ".join(objetos)
+        obj_exec = (tp.get("objeto_executor") or "").strip()
+        objeto_final = obj_cgu or obj_exec
+
+        pix_merged.append({
+            "codigo_plano_acao": cod_pa,
+            "codigo_emenda": cod_em,
+            "ano": int(tp.get("ano") or 0),
+            "autor": (tp.get("autor") or "").strip(),
+            "situacao": (tp.get("situacao") or "").strip(),
+            "situacao_plano_trabalho": sit_pt,
+            "motivo_impedimento": (tp.get("motivo_impedimento") or "").strip(),
+            "areas": (tp.get("areas") or "").strip(),
+            "objeto": objeto_final,
+            "valor_custeio": round(float(tp.get("valor_custeio") or 0.0), 2),
+            "valor_investimento": round(float(tp.get("valor_investimento") or 0.0), 2),
+            "valor_total": round(float(tp.get("valor_total") or 0.0), 2),
+            "valor_empenhado": round(float(tp.get("valor_empenhado") or 0.0), 2),
+            "valor_executado": tp.get("valor_executado"),
+            "valor_pendente": tp.get("valor_pendente"),
+            "data_inicio_execucao": tp.get("data_inicio_execucao"),
+            "data_fim_execucao": tp.get("data_fim_execucao"),
+            "ultima_data_empenho": tp.get("ultima_data_empenho"),
+            "metas": tp.get("metas") or [],
+            "relatorios_gestao": tp.get("relatorios_gestao") or [],
+            "pareceres": tp.get("pareceres") or [],
+        })
+
+    for cp in cgu_planos_pix:
+        pa_raw = (cp.get("plano_acao") or "").split("/")[0].strip()
+        if pa_raw and pa_raw in seen_cod_plano:
+            continue
+        pix_merged.append({
+            "codigo_plano_acao": pa_raw,
+            "codigo_emenda": (cp.get("codigo_emenda") or "").strip(),
+            "ano": int(cp.get("ano") or 0),
+            "autor": (cp.get("autor") or "").strip(),
+            "situacao": (cp.get("situacao_plano_acao") or "").strip(),
+            "situacao_plano_trabalho": (cp.get("situacao_plano_trabalho") or "").strip(),
+            "motivo_impedimento": "",
+            "areas": "",
+            "objeto": (cp.get("objeto") or "").strip(),
+            "valor_custeio": 0.0,
+            "valor_investimento": 0.0,
+            "valor_total": round(float(cp.get("valor") or 0.0), 2),
+            "valor_empenhado": 0.0,
+            "valor_executado": None,
+            "valor_pendente": None,
+            "data_inicio_execucao": None,
+            "data_fim_execucao": None,
+            "ultima_data_empenho": None,
+            "metas": [],
+            "relatorios_gestao": [],
+            "pareceres": [],
+        })
+
+    pix_merged.sort(key=lambda x: (x["ano"], x["valor_total"]), reverse=True)
+    pix_25_26 = [p for p in pix_merged if p["ano"] in (2025, 2026)]
+    pix_total_25_26 = round(sum(p["valor_total"] for p in pix_25_26), 2)
+    pix_emp_25_26 = round(sum(p["valor_empenhado"] for p in pix_25_26), 2)
+    pix_imp_25_26 = sum(1 for p in pix_25_26 if "IMPED" in p["situacao"].upper())
+
+    parcerias_clean = sorted(
+        cgu_parcerias,
+        key=lambda x: (int(x.get("ano") or 0), float(x.get("valor") or 0.0)),
+        reverse=True,
+    )
+    parcerias_total = round(sum(float(x.get("valor") or 0.0) for x in parcerias_clean), 2)
+
+    convenios_clean = sorted(
+        cgu_convenios,
+        key=lambda x: float(x.get("valor") or 0.0),
+        reverse=True,
+    )
+
+    # Municipal — Emendas Impositivas (tipo=26 EImp) e Emendas Orçamentárias (tipo=19 EMEMD) no SAPL de Natal
+    ver_by_id = {v["id"]: v for v in vereadores_out}
+    mun_by_parl = defaultdict(lambda: {"qtd_2025": 0, "qtd_2026": 0, "total": 0})
+    mun_itens = []
+    for m in todas_mat:
+        if m.get("tipo") not in (26, 19):
+            continue
+        ano_m = int(m.get("ano") or 0)
+        auts = m.get("autores") or []
+        parl_id = None
+        autor_nome = ""
+        for aid in auts:
+            if aid in autor_to_parl and autor_to_parl[aid] in ver_by_id:
+                parl_id = autor_to_parl[aid]
+                autor_nome = ver_by_id[parl_id]["nome"]
+                break
+            elif aid in autores_raw and not autor_nome:
+                autor_nome = autores_raw[aid].get("nome") or ""
+
+        if parl_id is not None:
+            st_p = mun_by_parl[parl_id]
+            st_p["total"] += 1
+            if ano_m == 2025:
+                st_p["qtd_2025"] += 1
+            elif ano_m == 2026:
+                st_p["qtd_2026"] += 1
+
+        mun_itens.append({
+            "id": m["id"],
+            "titulo": m.get("__str__") or f"Emenda {m.get('numero', '')}/{ano_m}",
+            "ano": ano_m,
+            "data": m.get("data_apresentacao"),
+            "ementa": re.sub(r"\s+", " ", (m.get("ementa") or "").strip()),
+            "autor_nome": autor_nome or "Câmara Municipal do Natal",
+            "parl_id": parl_id,
+            "url_sapl": f"{SAPL_BASE}/materia/{m['id']}",
+        })
+
+    mun_itens.sort(key=lambda x: (x.get("data") or "", x["id"]), reverse=True)
+    mun_por_vereador = []
+    emendas_mun_by_parl = {}
+    for pid, st_p in mun_by_parl.items():
+        v = ver_by_id[pid]
+        mun_por_vereador.append({
+            "id": pid,
+            "nome": v["nome"],
+            "partido": v["partido"],
+            "foto": v["foto"],
+            "ativo": v["ativo"],
+            "qtd_2025": st_p["qtd_2025"],
+            "qtd_2026": st_p["qtd_2026"],
+            "total": st_p["total"],
+        })
+        emendas_mun_by_parl[pid] = st_p["total"]
+    mun_por_vereador.sort(key=lambda x: (-x["total"], x["nome"]))
+
+    top_autores_25_26 = sorted(
+        [{"autor": k, "total": round(v["total"], 2), "qtd": v["qtd"]} for k, v in autores_25_26_tot.items()],
+        key=lambda x: -x["total"],
+    )
+    top_areas_25_26 = sorted(
+        [{"funcao": k, "total": round(v, 2)} for k, v in areas_25_26_tot.items()],
+        key=lambda x: -x["total"],
+    )
+
+    emendas_out = {
+        "atualizado_em": now_iso,
+        "fontes": {
+            "cgu_portal_transparencia": "https://portaldatransparencia.gov.br/emendas",
+            "transferegov_especiais": "https://api-publica.transferegov.gestao.gov.br/",
+            "prefeitura_emendas_impositivas": "https://sapl.natal.rn.leg.br/materia/pesquisar-materia?tipo=26",
+            "transparencia_estadual_emendas": "https://transparencia.rn.gov.br/emendas-estado",
+            "sapl_natal": f"{SAPL_BASE}/",
+        },
+        "federal": {
+            "totais": {
+                "total_recebido_geral": round(total_geral, 2),
+                "total_recebido_2025_2026": round(total_25_26, 2),
+                "total_recebido_2025": round(total_2025, 2),
+                "total_recebido_2026": round(total_2026, 2),
+                "qtd_repasses_geral": len(repasses_clean),
+                "qtd_repasses_2025_2026": qtd_25_26,
+                "qtd_autores_2025_2026": len(autores_25_26_tot),
+                "qtd_favorecidos_2025_2026": len(favs_25_26),
+                "pix_total_indicado_2025_2026": pix_total_25_26,
+                "pix_total_empenhado_2025_2026": pix_emp_25_26,
+                "pix_qtd_2025_2026": len(pix_25_26),
+                "pix_impedidas_2025_2026": pix_imp_25_26,
+                "parcerias_total": parcerias_total,
+                "parcerias_qtd": len(parcerias_clean),
+            },
+            "por_ano": por_ano_list,
+            "repasses": repasses_clean,
+            "diretas": cgu_diretas,
+            "pix_planos": pix_merged,
+            "parcerias": parcerias_clean,
+            "convenios": convenios_clean,
+        },
+        "municipal": {
+            "total_emendas": len(mun_itens),
+            "total_individuais_vereadores": sum(x["total"] for x in mun_por_vereador),
+            "por_vereador": mun_por_vereador,
+            "itens": mun_itens,
+            "portal_execucao_url": "https://sapl.natal.rn.leg.br/materia/pesquisar-materia?tipo=26",
+        },
+        "estadual": {
+            "total_convenios_abertos": 0.0,
+            "qtd_convenios_abertos": 0,
+            "convenios": [],
+            "portal_oficial_url": "https://transparencia.rn.gov.br/emendas-estado",
+            "dados_abertos_url": "https://transparencia.rn.gov.br/emendas-parlamentares",
+        },
+    }
+
+    emendas_resumo_home = {
+        "total_federal_2025_2026": round(total_25_26, 2),
+        "total_federal_historico": round(total_geral, 2),
+        "qtd_repasses_2025_2026": qtd_25_26,
+        "qtd_pix_2025_2026": len(pix_25_26),
+        "total_pix_2025_2026": pix_total_25_26,
+        "qtd_parcerias": len(parcerias_clean),
+        "qtd_municipais_impositivas": len(mun_itens),
+        "top_autores_federais_2025_2026": top_autores_25_26[:5],
+        "top_areas_2025_2026": top_areas_25_26[:4],
+    }
+
+    return emendas_out, emendas_resumo_home, emendas_mun_by_parl
+
+
+def process_gastos_natal(vereadores_out: list, now_iso: str):
+    """Consolida Cota Parlamentar (Verbas Indenizatórias) 2025-2026 da CMNat nota por nota."""
+    v25 = load_transp_raw("verbas_2025.json")
+    v26 = load_transp_raw("verbas_2026.json")
+    all_notas = v25 + v26
+    if not all_notas:
+        return None, None, None, {}
+
+    ver_by_norm = {norm(v["nome"]): v for v in vereadores_out}
+    ver_by_full = {norm(v["nome_completo"]): v for v in vereadores_out}
+
+    def match_vereador(nome_cmnat: str):
+        nv = norm(nome_cmnat)
+        if nv in ver_by_norm:
+            return ver_by_norm[nv]
+        if nv in ver_by_full:
+            return ver_by_full[nv]
+        for k, v in ver_by_norm.items():
+            if nv in k or k in nv:
+                return v
+        return None
+
+    cat_tot_geral = defaultdict(lambda: {"total": 0.0, "qtd": 0})
+    ano_tot = {
+        "2025": {"total": 0.0, "qtd_notas": 0, "cats": defaultdict(lambda: {"total": 0.0, "qtd": 0})},
+        "2026": {"total": 0.0, "qtd_notas": 0, "cats": defaultdict(lambda: {"total": 0.0, "qtd": 0})},
+    }
+    mes_global = defaultdict(lambda: {"ym": "", "ano": 0, "mes": 0, "total": 0.0, "qtd_notas": 0})
+
+    parl_buckets = {}
+    for v in vereadores_out:
+        parl_buckets[v["id"]] = {
+            "vereador": v,
+            "total": 0.0,
+            "total_2025": 0.0,
+            "total_2026": 0.0,
+            "qtd_notas": 0,
+            "cats": defaultdict(lambda: {"total": 0.0, "qtd": 0}),
+            "mensal": defaultdict(lambda: {"ym": "", "ano": 0, "mes": 0, "total": 0.0, "qtd_notas": 0, "cats": defaultdict(float)}),
+            "fornecedores": defaultdict(lambda: {"fornecedor": "", "cnpj_cpf": "", "total": 0.0, "qtd": 0}),
+            "notas": [],
+        }
+
+    total_geral = 0.0
+    total_notas_validas = 0
+    for n in all_notas:
+        v = match_vereador(n.get("vereador_nome") or "")
+        if not v:
+            continue
+        pid = v["id"]
+        ano = int(n.get("ano") or 0)
+        mes = int(n.get("mes") or 0)
+        ym = f"{ano:04d}-{mes:02d}"
+        val = round(float(n.get("valor_ressarcido") or n.get("valor_nota") or 0.0), 2)
+        if val <= 0:
+            continue
+        tipo = (n.get("tipo_despesa") or "Outras despesas").strip()
+        forn = (n.get("fornecedor") or "Não informado").strip()
+        cnpj = (n.get("cnpj_cpf") or "").strip()
+
+        total_geral += val
+        total_notas_validas += 1
+        cat_tot_geral[tipo]["total"] += val
+        cat_tot_geral[tipo]["qtd"] += 1
+
+        ano_k = str(ano)
+        if ano_k in ano_tot:
+            ano_tot[ano_k]["total"] += val
+            ano_tot[ano_k]["qtd_notas"] += 1
+            ano_tot[ano_k]["cats"][tipo]["total"] += val
+            ano_tot[ano_k]["cats"][tipo]["qtd"] += 1
+
+        mg = mes_global[ym]
+        mg["ym"] = ym
+        mg["ano"] = ano
+        mg["mes"] = mes
+        mg["total"] += val
+        mg["qtd_notas"] += 1
+
+        pb = parl_buckets[pid]
+        pb["total"] += val
+        if ano == 2025:
+            pb["total_2025"] += val
+        elif ano == 2026:
+            pb["total_2026"] += val
+        pb["qtd_notas"] += 1
+        pb["cats"][tipo]["total"] += val
+        pb["cats"][tipo]["qtd"] += 1
+
+        pm = pb["mensal"][ym]
+        pm["ym"] = ym
+        pm["ano"] = ano
+        pm["mes"] = mes
+        pm["total"] += val
+        pm["qtd_notas"] += 1
+        pm["cats"][tipo] += val
+
+        fkey = cnpj or norm(forn)
+        pf = pb["fornecedores"][fkey]
+        pf["fornecedor"] = forn
+        pf["cnpj_cpf"] = cnpj
+        pf["total"] += val
+        pf["qtd"] += 1
+
+        pb["notas"].append({
+            "ano": ano,
+            "mes": mes,
+            "ym": ym,
+            "data": n.get("data") or "",
+            "fundamento_legal": (n.get("fundamento_legal") or "").strip(),
+            "tipo_despesa": tipo,
+            "fornecedor": forn,
+            "cnpj_cpf": cnpj,
+            "numero_nota": (n.get("numero_nota") or "").strip(),
+            "valor_nota": round(float(n.get("valor_nota") or val), 2),
+            "valor_ressarcido": val,
+        })
+
+    # Ranking geral e de ativos
+    ranking_raw = [b for b in parl_buckets.values() if b["qtd_notas"] > 0]
+    ranking_raw.sort(key=lambda b: (-b["total"], b["vereador"]["nome"]))
+
+    pos_ativos_map = {}
+    idx_at = 0
+    for b in ranking_raw:
+        if b["vereador"]["ativo"]:
+            idx_at += 1
+            pos_ativos_map[b["vereador"]["id"]] = idx_at
+
+    ranking_out = []
+    detalhes_out = {}
+    gastos_by_parl = {}
+
+    for pos_geral, b in enumerate(ranking_raw, start=1):
+        v = b["vereador"]
+        pid = v["id"]
+        pos_at = pos_ativos_map.get(pid)
+        meses_cnt = len(b["mensal"])
+        media_mensal = round(b["total"] / meses_cnt, 2) if meses_cnt else 0.0
+
+        cats_sorted = sorted(
+            [{"categoria": k, "total": round(val["total"], 2), "qtd": val["qtd"]} for k, val in b["cats"].items()],
+            key=lambda x: -x["total"],
+        )
+        top_cat = cats_sorted[0]["categoria"] if cats_sorted else ""
+
+        mensal_sorted = sorted(
+            [
+                {
+                    "ym": m["ym"],
+                    "ano": m["ano"],
+                    "mes": m["mes"],
+                    "total": round(m["total"], 2),
+                    "qtd_notas": m["qtd_notas"],
+                    "por_categoria": sorted(
+                        [{"categoria": ck, "total": round(cv, 2)} for ck, cv in m["cats"].items()],
+                        key=lambda x: -x["total"],
+                    ),
+                }
+                for m in b["mensal"].values()
+            ],
+            key=lambda x: x["ym"],
+            reverse=True,
+        )
+
+        forn_sorted = sorted(
+            [
+                {
+                    "fornecedor": f["fornecedor"],
+                    "cnpj_cpf": f["cnpj_cpf"],
+                    "total": round(f["total"], 2),
+                    "qtd": f["qtd"],
+                }
+                for f in b["fornecedores"].values()
+            ],
+            key=lambda x: -x["total"],
+        )
+
+        b["notas"].sort(key=lambda x: (x["ym"], x["data"], x["valor_ressarcido"]), reverse=True)
+
+        ranking_out.append({
+            "id": pid,
+            "nome": v["nome"],
+            "partido": v["partido"],
+            "foto": v["foto"],
+            "ativo": v["ativo"],
+            "total_geral": round(b["total"], 2),
+            "total_2025": round(b["total_2025"], 2),
+            "total_2026": round(b["total_2026"], 2),
+            "qtd_notas": b["qtd_notas"],
+            "meses_com_dados": meses_cnt,
+            "media_mensal": media_mensal,
+            "posicao_geral": pos_geral,
+            "posicao_ativos": pos_at,
+            "top_categoria": top_cat,
+            "por_categoria": cats_sorted[:6],
+        })
+
+        detalhes_out[str(pid)] = {
+            "id": pid,
+            "nome": v["nome"],
+            "url_transparencia": "https://www.cmnat.rn.gov.br/verbas-2026",
+            "total_geral": round(b["total"], 2),
+            "total_2025": round(b["total_2025"], 2),
+            "total_2026": round(b["total_2026"], 2),
+            "qtd_notas": b["qtd_notas"],
+            "meses_com_dados": meses_cnt,
+            "media_mensal": media_mensal,
+            "posicao_geral": pos_geral,
+            "posicao_ativos": pos_at,
+            "por_categoria": cats_sorted,
+            "mensal": mensal_sorted,
+            "top_fornecedores": forn_sorted[:20],
+            "notas": b["notas"],
+        }
+
+        gastos_by_parl[pid] = {
+            "total_geral": round(b["total"], 2),
+            "total_2025": round(b["total_2025"], 2),
+            "total_2026": round(b["total_2026"], 2),
+            "qtd_notas": b["qtd_notas"],
+            "meses_com_dados": meses_cnt,
+            "media_mensal": media_mensal,
+            "posicao_ativos": pos_at,
+        }
+
+    cats_global_sorted = sorted(
+        [{"categoria": k, "total": round(val["total"], 2), "qtd": val["qtd"]} for k, val in cat_tot_geral.items()],
+        key=lambda x: -x["total"],
+    )
+    meses_global_sorted = sorted(
+        [
+            {"ym": m["ym"], "ano": m["ano"], "mes": m["mes"], "total": round(m["total"], 2), "qtd_notas": m["qtd_notas"]}
+            for m in mes_global.values()
+        ],
+        key=lambda x: x["ym"],
+    )
+
+    gastos_out = {
+        "periodo": "2025–2026",
+        "atualizado_em": now_iso,
+        "fonte_oficial": "https://www.cmnat.rn.gov.br/verbas-2026",
+        "fonte_2025": "https://www.cmnat.rn.gov.br/verbas-2025",
+        "folha_disponivel": False,
+        "nota_escopo": (
+            "Os valores correspondem 100% à Cota Parlamentar (Verba Indenizatória) ressarcida a cada vereador "
+            "nota por nota, coletada diretamente do portal oficial da Câmara Municipal de Natal. "
+            "A folha nominal de salários e a lista nominal de assessores por gabinete não estão disponíveis em API aberta na CMNat."
+        ),
+        "totais_gerais": {
+            "total_geral": round(total_geral, 2),
+            "total_2025": round(ano_tot["2025"]["total"], 2),
+            "total_2026": round(ano_tot["2026"]["total"], 2),
+            "qtd_notas": total_notas_validas,
+            "qtd_notas_2025": ano_tot["2025"]["qtd_notas"],
+            "qtd_notas_2026": ano_tot["2026"]["qtd_notas"],
+            "qtd_vereadores": len(ranking_out),
+        },
+        "por_categoria": cats_global_sorted,
+        "mensal": meses_global_sorted,
+        "ranking": ranking_out,
+    }
+
+    ativos_rank = [r for r in ranking_out if r["ativo"]]
+    menor_ativo = min(ativos_rank, key=lambda x: x["total_geral"]) if ativos_rank else None
+    gastos_resumo_home = {
+        "fonte_oficial": "https://www.cmnat.rn.gov.br/verbas-2026",
+        "total_geral": round(total_geral, 2),
+        "total_2025": round(ano_tot["2025"]["total"], 2),
+        "total_2026": round(ano_tot["2026"]["total"], 2),
+        "qtd_notas": total_notas_validas,
+        "top_categorias": cats_global_sorted[:5],
+        "top_gastadores": [
+            {
+                "id": r["id"],
+                "nome": r["nome"],
+                "partido": r["partido"],
+                "foto": r["foto"],
+                "total_geral": r["total_geral"],
+                "qtd_notas": r["qtd_notas"],
+                "media_mensal": r["media_mensal"],
+            }
+            for r in ativos_rank[:5]
+        ],
+        "menor_gasto_ativo": (
+            {
+                "id": menor_ativo["id"],
+                "nome": menor_ativo["nome"],
+                "partido": menor_ativo["partido"],
+                "total_geral": menor_ativo["total_geral"],
+            }
+            if menor_ativo
+            else None
+        ),
+    }
+
+    return gastos_out, detalhes_out, gastos_resumo_home, gastos_by_parl
+
+
 def main():
     now_iso = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     print("=== Processando dados oficiais da 20ª Legislatura (Natal-RN) ===", flush=True)
@@ -537,6 +1194,11 @@ def main():
     pres_od_raw = load_raw("presencas_ordem_dia_leg20.json")
     ordem_dia_raw = load_raw("ordem_dia_2025_2026.json")
     reg_vot_raw = load_raw("registros_votacao_2025_2026.json")
+    votos_nominais_raw = load_raw("votos_parlamentares_todos.json", optional=True)
+    tipos_expediente = {x["id"]: x for x in load_raw("tipos_expediente.json", optional=True)}
+    exp_sess_raw = load_raw("expediente_sessao_leg20.json", optional=True)
+    exp_mat_raw = load_raw("expediente_materia_2025_2026.json", optional=True)
+    mat_ref_raw = load_raw("materias_referenciadas.json", optional=True)
     mat_2025 = load_raw("materias_2025.json")
     mat_2026 = load_raw("materias_2026.json")
 
@@ -634,6 +1296,101 @@ def main():
             just_by_sess[sid].append(item)
             just_by_parl[pid].append(item)
 
+    # Matérias (2025 + 2026) + matérias de anos anteriores referenciadas em pautas/votações
+    todas_mat = mat_2025 + mat_2026
+    mat_by_id = {m["id"]: m for m in mat_ref_raw}
+    for m in todas_mat:
+        mat_by_id[m["id"]] = m
+
+    # Indexa registros de votação por item da Ordem do Dia
+    rv_by_ordem = {}
+    for rv in reg_vot_raw:
+        oid = rv.get("ordem")
+        if oid is not None:
+            rv_by_ordem[oid] = rv
+
+    def _build_pauta_item(raw_item: dict, is_ordem_dia: bool) -> dict:
+        mid = raw_item.get("materia")
+        mat = mat_by_id.get(mid)
+        if mat:
+            t_info = tipos_materia.get(mat["tipo"], {})
+            m_sigla = t_info.get("sigla", "")
+            m_titulo = mat["__str__"]
+            m_ementa = re.sub(r"\s+", " ", (mat.get("ementa") or "").strip())
+            m_autores_ids = [autor_to_parl[a] for a in (mat.get("autores") or []) if a in autor_to_parl]
+            m_autores_nomes = [autores_raw[a]["nome"] for a in (mat.get("autores") or []) if a in autores_raw]
+            m_pdf = https_url(mat.get("texto_original"))
+        else:
+            s_str = raw_item.get("__str__") or ""
+            m_match = re.search(r"-\s+(.+?)\s+em\s+\d+ª", s_str)
+            m_titulo = m_match.group(1).strip() if m_match else (s_str or f"Matéria #{mid}")
+            m_sigla = "PL" if "Projeto de Lei" in m_titulo else ("PLC" if "Complementar" in m_titulo else "MAT")
+            m_ementa = (raw_item.get("observacao") or "").strip()
+            m_autores_ids = []
+            m_autores_nomes = []
+            m_pdf = None
+
+        rv = rv_by_ordem.get(raw_item["id"]) if is_ordem_dia else None
+        res_nome = None
+        if rv:
+            res_nome = tipos_res_vot.get(rv.get("tipo_resultado_votacao"), {}).get("nome", "Registrada")
+        elif (raw_item.get("resultado") or "").strip():
+            res_nome = (raw_item.get("resultado") or "").strip()
+
+        return {
+            "id": raw_item["id"],
+            "numero_ordem": raw_item.get("numero_ordem") or 0,
+            "sub_numero_ordem": raw_item.get("sub_numero_ordem") or 0,
+            "materia_id": mid,
+            "titulo": m_titulo,
+            "sigla": m_sigla,
+            "ementa": m_ementa,
+            "autores_nomes": m_autores_nomes,
+            "autores_parl_ids": m_autores_ids,
+            "turno": raw_item.get("turno"),
+            "tipo_votacao": "Simbólica" if raw_item.get("tipo_votacao") == 1 else "Nominal",
+            "observacao": (raw_item.get("observacao") or "").strip(),
+            "votado": rv is not None,
+            "resultado": res_nome,
+            "pdf": m_pdf,
+            "url_sapl": f"{SAPL_BASE}/materia/{mid}",
+        }
+
+    pauta_od_by_sess = defaultdict(list)
+    for o in ordem_dia_raw:
+        sid = o.get("sessao_plenaria")
+        if sid in sessao_map:
+            pauta_od_by_sess[sid].append(_build_pauta_item(o, True))
+    for sid in pauta_od_by_sess:
+        pauta_od_by_sess[sid].sort(key=lambda x: (x["numero_ordem"], x["sub_numero_ordem"], x["id"]))
+
+    pauta_exp_by_sess = defaultdict(list)
+    for em in exp_mat_raw:
+        sid = em.get("sessao_plenaria")
+        if sid in sessao_map:
+            pauta_exp_by_sess[sid].append(_build_pauta_item(em, False))
+    for sid in pauta_exp_by_sess:
+        pauta_exp_by_sess[sid].sort(key=lambda x: (x["numero_ordem"], x["sub_numero_ordem"], x["id"]))
+
+    exp_textos_by_sess = defaultdict(list)
+    for es in exp_sess_raw:
+        sid = es.get("sessao_plenaria")
+        if sid not in sessao_map:
+            continue
+        conteudo = clean_rich_text(es.get("conteudo") or "")
+        if not conteudo:
+            continue
+        t_info = tipos_expediente.get(es.get("tipo"), {})
+        exp_textos_by_sess[sid].append({
+            "ordenacao": t_info.get("ordenacao") or 99,
+            "tipo": t_info.get("nome") or "Expediente",
+            "conteudo": conteudo,
+        })
+    for sid in exp_textos_by_sess:
+        exp_textos_by_sess[sid].sort(key=lambda x: x["ordenacao"])
+        exp_textos_by_sess[sid] = [{"tipo": x["tipo"], "conteudo": x["conteudo"]} for x in exp_textos_by_sess[sid]]
+
+    today_iso = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
     sessoes_out = []
     ord_sids_validas = []
     for s in sessoes_leg20:
@@ -644,24 +1401,70 @@ def main():
         tem_presenca = len(ps_list) > 0 or len(pod_list) > 0
         if s["tipo"] == 1 and tem_presenca:
             ord_sids_validas.append(sid)
+
+        data_inicio = s.get("data_inicio")
+        data_fim = s.get("data_fim")
+        hora_inicio = (s.get("hora_inicio") or "").strip()
+        hora_fim = (s.get("hora_fim") or "").strip()
+        iniciada = s.get("iniciada")
+        finalizada = s.get("finalizada")
+        publicar_pauta = bool(s.get("publicar_pauta"))
+        ata_pdf = https_url(s.get("upload_ata"))
+        pauta_pdf = https_url(s.get("upload_pauta"))
+        anexo_pdf = https_url(s.get("upload_anexo"))
+        url_video = (s.get("url_video") or "").strip() or None
+        url_audio = (s.get("url_audio") or "").strip() or None
+        tema_solene = re.sub(r"\s+", " ", (s.get("tema_solene") or "").strip()) or None
+
+        pauta_od_list = pauta_od_by_sess.get(sid, [])
+        tem_votacao = any(x.get("votado") for x in pauta_od_list)
+
+        # Em Natal, várias sessões passadas já realizadas ficam com finalizada=False no SAPL.
+        # Só marcamos "agendada" para datas futuras (>= hoje) sem presença/votação/ata,
+        # e "em_andamento" apenas no dia de hoje quando iniciada e ainda não finalizada.
+        if data_inicio and data_inicio > today_iso and not tem_presenca and not tem_votacao and not ata_pdf:
+            status = "agendada"
+        elif iniciada is False and finalizada is False and not tem_presenca and not tem_votacao and not ata_pdf:
+            status = "agendada" if (data_inicio and data_inicio >= today_iso) else "nao_iniciada"
+        elif data_inicio == today_iso and iniciada is True and finalizada is False:
+            status = "em_andamento"
+        else:
+            status = "realizada"
+
         sessoes_out.append({
             "id": sid,
             "numero": s["numero"],
             "tipo": tipo_nome,
             "titulo": s["__str__"],
-            "data": s.get("data_inicio"),
-            "hora_inicio": s.get("hora_inicio") or "",
+            "data": data_inicio,
+            "data_fim": data_fim,
+            "hora_inicio": hora_inicio,
+            "hora_fim": hora_fim,
+            "iniciada": iniciada,
+            "finalizada": finalizada,
+            "publicar_pauta": publicar_pauta,
+            "status": status,
+            "tema_solene": tema_solene,
             "presentes_sessao": ps_list,
             "presentes_ordem_dia": pod_list,
             "justificativas": just_by_sess.get(sid, []),
-            "ata_pdf": https_url(s.get("upload_ata")),
-            "pauta_pdf": https_url(s.get("upload_pauta")),
-            "url_sapl": f"https://sapl.natal.rn.leg.br/sessao/{sid}",
+            "pauta_ordem_dia": pauta_od_list,
+            "pauta_expediente": pauta_exp_by_sess.get(sid, []),
+            "expediente_textos": exp_textos_by_sess.get(sid, []),
+            "ata_pdf": ata_pdf,
+            "pauta_pdf": pauta_pdf,
+            "anexo_pdf": anexo_pdf,
+            "url_video": url_video,
+            "url_audio": url_audio,
+            "url_sapl": f"{SAPL_BASE}/sessao/{sid}",
         })
 
-    # Matérias (2025 + 2026)
-    todas_mat = mat_2025 + mat_2026
-    mat_by_id = {m["id"]: m for m in todas_mat}
+    # Indexa eventuais votos nominais por votação (caso o SAPL passe a registrar)
+    votos_nominais_by_vot = defaultdict(list)
+    for vp in votos_nominais_raw:
+        vid = vp.get("votacao")
+        if vid is not None:
+            votos_nominais_by_vot[vid].append(vp)
 
     # Ordem do dia + Votações
     od_map = {o["id"]: o for o in ordem_dia_raw}
@@ -710,12 +1513,37 @@ def main():
         res_nome = res_info.get("nome", "Registrada")
         res_nat = res_info.get("natureza", "")
 
-        contrarios_ids, abstencoes_ids = parse_observacao_votos(obs, nao, abst, aliases, presentes_od)
+        nom_rows = votos_nominais_by_vot.get(rv["id"], [])
+        votos_sim_ids = []
+        contrarios_ids = []
+        abstencoes_ids = []
+        if nom_rows:
+            for vp in nom_rows:
+                pid = vp.get("parlamentar")
+                if not pid:
+                    continue
+                v_norm = norm(vp.get("voto") or "")
+                if v_norm == "sim":
+                    if pid not in votos_sim_ids:
+                        votos_sim_ids.append(pid)
+                elif v_norm == "nao":
+                    if pid not in contrarios_ids:
+                        contrarios_ids.append(pid)
+                elif "abstenc" in v_norm:
+                    if pid not in abstencoes_ids:
+                        abstencoes_ids.append(pid)
+            votos_sim_ids.sort()
+            contrarios_ids.sort()
+            abstencoes_ids.sort()
+        else:
+            contrarios_ids, abstencoes_ids = parse_observacao_votos(obs, nao, abst, aliases, presentes_od)
+
         for pid in contrarios_ids:
             voto_contrario_count[pid] += 1
         for pid in abstencoes_ids:
             abstencao_count[pid] += 1
-        for pid in presentes_od:
+        presentes_efetivos = presentes_od | set(votos_sim_ids) | set(contrarios_ids) | set(abstencoes_ids)
+        for pid in presentes_efetivos:
             presenca_votacao_count[pid] += 1
 
         tema = detect_tema(m_ementa or m_titulo, m_sigla)
@@ -743,9 +1571,10 @@ def main():
             "nao": nao,
             "abstencoes": abst,
             "observacao": obs,
+            "votos_sim_ids": votos_sim_ids,
             "votos_contrarios_ids": contrarios_ids,
             "abstencoes_ids": abstencoes_ids,
-            "presentes_ordem_dia_ids": sorted(presentes_od),
+            "presentes_ordem_dia_ids": sorted(presentes_efetivos),
             "divergente": (nao > 0 or abst > 0),
             "tema": tema,
         }
@@ -1039,10 +1868,10 @@ def main():
                     "partido": get_partido(pid)["sigla"],
                     "count": c,
                 }
-                for pid, c in bairro_parl[bairro].most_common(5)
+                for pid, c in bairro_parl[bairro].most_common()
                 if pid in parlamentares_raw
             ],
-            "top_temas": [{"slug": sl, "count": c} for sl, c in bairro_temas[bairro].most_common(5)],
+            "top_temas": [{"slug": sl, "count": c} for sl, c in bairro_temas[bairro].most_common()],
         })
 
     ruas_recorrentes = []
@@ -1173,10 +2002,30 @@ def main():
             ],
             key=lambda x: x["total_materias"],
             reverse=True,
-        )[:10],
+        ),
         "votacoes_destaque": [v for v in votacoes_out if v["divergente"]][:12],
         "partidos_ativos": sorted(Counter(v["partido"] for v in vereadores_ativos).items(), key=lambda x: (-x[1], x[0])),
     }
+
+    # Emendas Parlamentares (CGU + Transferegov + SAPL Natal + RN)
+    emendas_out, emendas_resumo_home, emendas_mun_by_parl = process_emendas_natal(
+        vereadores_out, todas_mat, autores_raw, autor_to_parl, now_iso
+    )
+    if emendas_resumo_home:
+        resumo_out["emendas_resumo"] = emendas_resumo_home
+    for v in vereadores_out:
+        if v["id"] in emendas_mun_by_parl:
+            v["emendas_impositivas_qtd"] = emendas_mun_by_parl[v["id"]]
+
+    # Gastos de Gabinete / Cota Parlamentar CMNat (2025-2026)
+    gastos_out, gastos_detalhe_out, gastos_resumo_home, gastos_by_parl = process_gastos_natal(
+        vereadores_out, now_iso
+    )
+    if gastos_resumo_home:
+        resumo_out["gastos_resumo"] = gastos_resumo_home
+    for v in vereadores_out:
+        if v["id"] in gastos_by_parl:
+            v["gastos"] = gastos_by_parl[v["id"]]
 
     meta_path = OUT_DIR / "metadata.json"
     historico = []
@@ -1222,6 +2071,12 @@ def main():
     write_out(OUT_DIR / "sessoes.json", sessoes_out)
     write_out(OUT_DIR / "votacoes.json", votacoes_out)
     write_out(OUT_DIR / "pedidos_repetidos.json", pedidos_repetidos_out)
+    if emendas_out:
+        write_out(OUT_DIR / "emendas.json", emendas_out)
+    if gastos_out:
+        write_out(OUT_DIR / "gastos.json", gastos_out)
+    if gastos_detalhe_out:
+        write_out(OUT_DIR / "gastos_detalhe.json", gastos_detalhe_out)
     for g in GRUPOS_DEFINICAO:
         slug = g["slug"]
         write_out(GRUPOS_DIR / f"{slug}.json", grupos_items[slug])

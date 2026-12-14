@@ -1,0 +1,3226 @@
+[
+  {
+    "codigo_emenda": "202524460003",
+    "ano": 2025,
+    "autor": "JOAO MAIA",
+    "codigo_parceria": "202500019595",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "06/08/2025",
+    "fim_execucao": "06/08/2026",
+    "valor": 500000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "ALTA COMPLEXIDADE - Oftalmologia",
+        "valor": 300000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos Cirúrgicos",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539170003",
+    "ano": 2025,
+    "autor": "BENES LEOCADIO",
+    "codigo_parceria": "202500011875",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/07/2025",
+    "fim_execucao": "23/07/2026",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539170003",
+    "ano": 2025,
+    "autor": "BENES LEOCADIO",
+    "codigo_parceria": "202500011876",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/07/2025",
+    "fim_execucao": "23/07/2026",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 7663242",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos com Finalidade Diagnóstica",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539170003",
+    "ano": 2025,
+    "autor": "BENES LEOCADIO",
+    "codigo_parceria": "202500011877",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/07/2025",
+    "fim_execucao": "23/07/2026",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940008",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500020202",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "07/08/2025",
+    "fim_execucao": "07/08/2035",
+    "valor": 363323.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 363323.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940008",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500038698",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "24/11/2025",
+    "fim_execucao": "24/11/2035",
+    "valor": 690822.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 690822.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940018",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500020773",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+    "inicio_execucao": "15/08/2025",
+    "fim_execucao": "15/08/2026",
+    "valor": 60000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "PROMOÇÃO DE DESENVOLVIMENTO INTEGRAL NA PRIMEIRA INFÂNCIA - Capacitação de Prof",
+        "valor": 60000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940018",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500039680",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+    "inicio_execucao": "02/12/2025",
+    "fim_execucao": "02/12/2026",
+    "valor": 75000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "AMBIENTES SAUDÁVEIS E ESTILOS DE VIDA ATIVOS NA APS - Apoio a práticas corporais",
+        "valor": 75000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940019",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500011880",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/07/2025",
+    "fim_execucao": "23/07/2026",
+    "valor": 100000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409186",
+        "item": "MÉDIA COMPLEXIDADE - Policlínica/ Clínica/ Centro De Especialidade",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940019",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500011881",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/07/2025",
+    "fim_execucao": "23/07/2026",
+    "valor": 100000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940019",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500017918",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "31/07/2025",
+    "fim_execucao": "31/07/2026",
+    "valor": 99017.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 0429333",
+        "item": "MÉDIA COMPLEXIDADE - Órteses, Próteses e Materiais Especiais (Não Relacionadas a",
+        "valor": 99017.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940019",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500019597",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "06/08/2025",
+    "fim_execucao": "06/08/2026",
+    "valor": 1000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "REDE DE URGÊNCIA - UPA - Unidade de Pronto Atendimento",
+        "valor": 1000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940019",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500019598",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "06/08/2025",
+    "fim_execucao": "06/08/2026",
+    "valor": 20983.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "MÉDIA COMPLEXIDADE - Policlínica/ Clínica/ Centro De Especialidade",
+        "valor": 20983.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940019",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500019599",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "06/08/2025",
+    "fim_execucao": "06/08/2026",
+    "valor": 100000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos com Finalidade Diagnóstica",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202539940019",
+    "ano": 2025,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202500037167",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "13/11/2025",
+    "fim_execucao": "13/11/2026",
+    "valor": 300000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "SAMU - SAMU - Serviço de Atendimento Móvel de Urgência",
+        "valor": 300000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202540910003",
+    "ano": 2025,
+    "autor": "ZENAIDE MAIA",
+    "codigo_parceria": "202500042460",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "19/12/2025",
+    "fim_execucao": "19/12/2035",
+    "valor": 200000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202540910013",
+    "ano": 2025,
+    "autor": "ZENAIDE MAIA",
+    "codigo_parceria": "202500026185",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, para a aquisição de equipamentos, materiais permanentes e veículos, visando fortalecer e modernizar as unidades da Rede de Serviços de Proteção Social Básica e Especial do Sistema Único de Assistência Social (SUAS), além da Gestão do SUAS e apoio ao Controle Social. Essa iniciativa busca aprimorar a estrutura física e operacional das unidades, garantindo condições adequadas para a oferta de serviços caráter continuado qualificados à população em situação de vulnerabilidade.  A destinação dos recursos também tem como finalidade ampliar a capacidade de atendimento, melhorar o ambiente de trabalho dos profissionais e assegurar maior eficiência nas ações socioassistenciais, contribuindo para a promoção dos direitos sociais e o fortalecimento do SUAS.",
+    "inicio_execucao": "22/09/2025",
+    "fim_execucao": "22/09/2035",
+    "valor": 400000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 400000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541420006",
+    "ano": 2025,
+    "autor": "STYVENSON VALENTIM",
+    "codigo_parceria": "202500029491",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "06/10/2025",
+    "fim_execucao": "06/10/2035",
+    "valor": 400000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 400000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630016",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500039820",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "03/12/2025",
+    "fim_execucao": "03/12/2026",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630018",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500021425",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+    "inicio_execucao": "20/08/2025",
+    "fim_execucao": "20/08/2026",
+    "valor": 258422.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Cadeira Odontológica Completa",
+        "valor": 25853.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Esfigmomanômetro Adulto",
+        "valor": 1540.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Esfigmomanômetro Infantil",
+        "valor": 400.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Estetoscópio Adulto",
+        "valor": 413.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Cadeira Odontológica Completa",
+        "valor": 25853.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Esfigmomanômetro Adulto",
+        "valor": 1540.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Esfigmomanômetro Infantil",
+        "valor": 1200.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Estetoscópio Adulto",
+        "valor": 413.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.03 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Cadeira Odontológica Completa",
+        "valor": 25853.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.03 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE PARA UNIDADE BÁSICA DE SAÚDE - CN",
+        "item": "Esfigmomanômetro Adulto",
+        "valor": 1540.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630018",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500023912",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "REFORMA DE UNIDADE BÁSICA DE SAÚDE",
+    "inicio_execucao": "15/09/2025",
+    "fim_execucao": "15/09/2026",
+    "valor": 399969.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 REFORMA DE UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.01 Reforma de UBS - Porte IV - CNES 2408473",
+        "item": "Reforma de UBS - Porte IV",
+        "valor": 399969.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630018",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500023913",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "REFORMA DE UNIDADE BÁSICA DE SAÚDE",
+    "inicio_execucao": "15/09/2025",
+    "fim_execucao": "15/09/2026",
+    "valor": 399969.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 REFORMA DE UNIDADE BÁSICA DE SAÚDE",
+        "etapa": "01.01 Reforma de UBS - Porte IV - CNES 2408759",
+        "item": "Reforma de UBS - Porte IV",
+        "valor": 399969.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500023643",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "26/08/2025",
+    "fim_execucao": "26/08/2026",
+    "valor": 307326.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2408260",
+        "item": "Sistema de Vídeo Endoscopia Flexível",
+        "valor": 307326.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500023644",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "26/08/2025",
+    "fim_execucao": "26/08/2026",
+    "valor": 476625.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503689",
+        "item": "Arco Cirúrgico",
+        "valor": 476625.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500037257",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "13/11/2025",
+    "fim_execucao": "13/11/2026",
+    "valor": 415660.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2410443",
+        "item": "Aparelho de Raios X - Fixo Digital",
+        "valor": 389188.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2410443",
+        "item": "Carro para Material de Limpeza",
+        "valor": 2546.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2410443",
+        "item": "Carro para Transporte de Materiais (diversos)",
+        "valor": 11456.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2410443",
+        "item": "Carro para Transporte de Materiais (diversos)",
+        "valor": 11456.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2410443",
+        "item": "Suporte de Soro",
+        "valor": 1014.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500037258",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "13/11/2025",
+    "fim_execucao": "13/11/2026",
+    "valor": 215708.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2409275",
+        "item": "Autoclave Hospitalar Horizontal (75 a 150 litros)",
+        "valor": 215708.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500037259",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "13/11/2025",
+    "fim_execucao": "13/11/2026",
+    "valor": 1741258.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Aparelho de Anestesia",
+        "valor": 222689.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Aparelho de Anestesia",
+        "valor": 222689.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 7900.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 15800.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 6000.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 5500.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 6000.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 15800.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 6000.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2653923",
+        "item": "Ar Condicionado",
+        "valor": 3000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500040550",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "09/12/2025",
+    "fim_execucao": "09/12/2026",
+    "valor": 474936.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Aspirador de Secreções Elétrico Móvel",
+        "valor": 31584.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Bisturi Elétrico (a partir de 151 W)",
+        "valor": 76294.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Cardiotocógrafo",
+        "valor": 21243.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Cardioversor",
+        "valor": 27017.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Centrífuga Laboratorial",
+        "valor": 3837.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Eletrocardiógrafo",
+        "valor": 19305.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Emissões Otoacústicas",
+        "valor": 30540.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Espaldar em Madeira (Barra/ Escada de Ling)",
+        "valor": 3272.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Mesa Ginecológica",
+        "valor": 3678.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2476487",
+        "item": "Microscópio Laboratorial",
+        "valor": 14037.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500041177",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "12/12/2025",
+    "fim_execucao": "12/12/2026",
+    "valor": 215708.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503689",
+        "item": "Autoclave Hospitalar Horizontal (75 a 150 litros)",
+        "valor": 215708.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202541630022",
+    "ano": 2025,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202500041225",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "15/12/2025",
+    "fim_execucao": "15/12/2026",
+    "valor": 1173139.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2408570",
+        "item": "Aparelho de Raios X - Fixo Digital",
+        "valor": 389188.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2408570",
+        "item": "Arco Cirúrgico",
+        "valor": 476625.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2408570",
+        "item": "Sistema de Vídeo Endoscopia Flexível",
+        "valor": 307326.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202542760001",
+    "ano": 2025,
+    "autor": "ROGERIO MARINHO",
+    "codigo_parceria": "202500020772",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+    "inicio_execucao": "15/08/2025",
+    "fim_execucao": "15/08/2026",
+    "valor": 700000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "AMBIENTES SAUDÁVEIS E ESTILOS DE VIDA ATIVOS NA APS - Apoio a práticas corporais",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "CUIDADO INTEGRAL E APOIO À AUTONOMIA DA PESSOA IDOSA - Apoio a grupos de convivê",
+        "valor": 50000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ESTRATÉGIA DE BUSCA ATIVA PARA VACINAÇÃO E CONTROLE DE DOENÇAS TRANSMISSÍVEIS -",
+        "valor": 50000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ESTRATÉGIA DE RASTREAMENTO E CONTROLE DE CONDINÇÕES CRÔNICAS - Fomento à Pesquis",
+        "valor": 200000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "NAVEGAÇÃO DO CUIDADO - Atividades para Fortalecimento da Atenção Primária à Saúd",
+        "valor": 250000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "PROMOÇÃO DE DESENVOLVIMENTO INTEGRAL NA PRIMEIRA INFÂNCIA - Organização de Grup",
+        "valor": 50000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202542760014",
+    "ano": 2025,
+    "autor": "ROGERIO MARINHO",
+    "codigo_parceria": "202500011878",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/07/2025",
+    "fim_execucao": "23/07/2026",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos Cirúrgicos",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos Clínicos",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202542760014",
+    "ano": 2025,
+    "autor": "ROGERIO MARINHO",
+    "codigo_parceria": "202500016064",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "28/07/2025",
+    "fim_execucao": "28/07/2026",
+    "valor": 500000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 500000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202543740017",
+    "ano": 2025,
+    "autor": "FERNANDO MINEIRO",
+    "codigo_parceria": "202500033423",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "AQUISIÇÃO DE UNIDADE ODONTOLÓGICA MÓVEL",
+    "inicio_execucao": "24/10/2025",
+    "fim_execucao": "24/10/2026",
+    "valor": 759780.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE ODONTOLÓGICA MÓVEL",
+        "etapa": "01.01 AQUISIÇÃO DE UNIDADE ODONTOLÓGICA MÓVEL - CNES 2409038",
+        "item": "Unidade Odontológica Móvel - UOM (Pregão nº 90105/2024)",
+        "valor": 379890.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE ODONTOLÓGICA MÓVEL",
+        "etapa": "01.02 AQUISIÇÃO DE UNIDADE ODONTOLÓGICA MÓVEL - CNES 2653990",
+        "item": "Unidade Odontológica Móvel - UOM (Pregão nº 90105/2024)",
+        "valor": 379890.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202544430005",
+    "ano": 2025,
+    "autor": "CARLA DICKSON (EX-PARLAMENTAR PAULINHO FREIRE, NOS TERMOS ART. 78 LDO 2025 E DA MENSAGEM 95-CN, DE 06.11.25)",
+    "codigo_parceria": "202500011879",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/07/2025",
+    "fim_execucao": "23/07/2026",
+    "valor": 300000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 300000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202544430005",
+    "ano": 2025,
+    "autor": "CARLA DICKSON (EX-PARLAMENTAR PAULINHO FREIRE, NOS TERMOS ART. 78 LDO 2025 E DA MENSAGEM 95-CN, DE 06.11.25)",
+    "codigo_parceria": "202500019244",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "06/08/2025",
+    "fim_execucao": "06/08/2026",
+    "valor": 3397993.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "REDE DE URGÊNCIA - UPA - Unidade de Pronto Atendimento",
+        "valor": 3397993.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202544740007",
+    "ano": 2025,
+    "autor": "SARGENTO GONCALVES",
+    "codigo_parceria": "202500038694",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, para a aquisição de equipamentos, materiais permanentes e veículos, visando fortalecer e modernizar as unidades da Rede de Serviços de Proteção Social Básica e Especial do Sistema Único de Assistência Social (SUAS), além da Gestão do SUAS e apoio ao Controle Social. Essa iniciativa busca aprimorar a estrutura física e operacional das unidades, garantindo condições adequadas para a oferta de serviços caráter continuado qualificados à população em situação de vulnerabilidade.  A destinação dos recursos também tem como finalidade ampliar a capacidade de atendimento, melhorar o ambiente de trabalho dos profissionais e assegurar maior eficiência nas ações socioassistenciais, contribuindo para a promoção dos direitos sociais e o fortalecimento do SUAS.",
+    "inicio_execucao": "24/11/2025",
+    "fim_execucao": "24/11/2035",
+    "valor": 200000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202544740007",
+    "ano": 2025,
+    "autor": "SARGENTO GONCALVES",
+    "codigo_parceria": "202500038696",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "24/11/2025",
+    "fim_execucao": "24/11/2035",
+    "valor": 100000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202544740012",
+    "ano": 2025,
+    "autor": "SARGENTO GONCALVES",
+    "codigo_parceria": "202500019596",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "06/08/2025",
+    "fim_execucao": "06/08/2026",
+    "valor": 2000038.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "REDE DE URGÊNCIA - UPA - Unidade de Pronto Atendimento",
+        "valor": 2000038.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202550410002",
+    "ano": 2025,
+    "autor": "COM. DA SAUDE",
+    "codigo_parceria": "202500038966",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "26/11/2025",
+    "fim_execucao": "26/11/2026",
+    "valor": 1972000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 5672465",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Alta Complexidade",
+        "valor": 1972000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202550410002",
+    "ano": 2025,
+    "autor": "COM. DA SAUDE",
+    "codigo_parceria": "202500041618",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "17/12/2025",
+    "fim_execucao": "17/12/2026",
+    "valor": 5000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Outras Cirurgias - Alta Complexidade",
+        "valor": 3000000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Outras Cirurgias - Média Complexidad",
+        "valor": 2000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202560060003",
+    "ano": 2025,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202500037618",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+    "inicio_execucao": "18/11/2025",
+    "fim_execucao": "18/11/2026",
+    "valor": 10000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ATENÇÃO INTEGRAL À SAÚDE DA MULHER - Apoio a Ações de Planejamento Reprodutivo",
+        "valor": 300000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ATENÇÃO INTEGRAL À SAÚDE DA MULHER - Aquisição de Anticoncepcionais e Dispositiv",
+        "valor": 600000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ATENÇÃO INTEGRAL À SAÚDE DA MULHER - Aquisição de Insumos para o Atendimento Clí",
+        "valor": 2600000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ATENÇÃO INTEGRAL À SAÚDE DA MULHER - Aquisição de Testes Rápidos",
+        "valor": 300000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ATENÇÃO INTEGRAL À SAÚDE DA MULHER - Capacitação de Profissionais de Saúde sobre",
+        "valor": 500000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ATENÇÃO INTEGRAL À SAÚDE DA MULHER - Locação de Equipamentos para Atendimento à",
+        "valor": 50000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ESTRATÉGIA DE RASTREAMENTO E CONTROLE DE CONDINÇÕES CRÔNICAS - Aquisição de Insu",
+        "valor": 895022.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ESTRATÉGIA DE RASTREAMENTO E CONTROLE DE CONDINÇÕES CRÔNICAS - Atividades para F",
+        "valor": 3254978.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ESTRATÉGIA DE RASTREAMENTO E CONTROLE DE CONDINÇÕES CRÔNICAS - Campanhas Educati",
+        "valor": 500000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ESTRATÉGIA DE RASTREAMENTO E CONTROLE DE CONDINÇÕES CRÔNICAS - Capacitação de Eq",
+        "valor": 1000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202560060003",
+    "ano": 2025,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202500038245",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+    "inicio_execucao": "21/11/2025",
+    "fim_execucao": "21/11/2026",
+    "valor": 1000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "ESTRATÉGIA DE BUSCA ATIVA PARA VACINAÇÃO E CONTROLE DE DOENÇAS TRANSMISSÍVEIS -",
+        "valor": 300000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "NAVEGAÇÃO DO CUIDADO - Atividades para Fortalecimento da Atenção Primária à Saúd",
+        "valor": 700000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202560060004",
+    "ano": 2025,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202500039450",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "02/12/2025",
+    "fim_execucao": "02/12/2026",
+    "valor": 10000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Cardiologia - Alta Complexidade",
+        "valor": 3000000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Cardiologia - Média Complexidade",
+        "valor": 3000000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oncologia ou Outros - Alta Complexid",
+        "valor": 4000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202560060004",
+    "ano": 2025,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202500041339",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "16/12/2025",
+    "fim_execucao": "16/12/2026",
+    "valor": 5061000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Alta Complexidade",
+        "valor": 3861000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Média Complexidade",
+        "valor": 1200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210006",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500039679",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+    "inicio_execucao": "02/12/2025",
+    "fim_execucao": "02/12/2026",
+    "valor": 6720022.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "NAVEGAÇÃO DO CUIDADO - Apoio Técnico para a Implementação da Regulação Municipal",
+        "valor": 1000000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "NAVEGAÇÃO DO CUIDADO - Atividades para Fortalecimento da Atenção Primária à Saúd",
+        "valor": 3770022.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "PROMOÇÃO DE DESENVOLVIMENTO INTEGRAL NA PRIMEIRA INFÂNCIA - Capacitação de Profi",
+        "valor": 1000000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "PROMOÇÃO DE DESENVOLVIMENTO INTEGRAL NA PRIMEIRA INFÂNCIA - Organização de Grupo",
+        "valor": 450000.0
+      },
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "PROMOÇÃO DE DESENVOLVIMENTO INTEGRAL NA PRIMEIRA INFÂNCIA - Produção e Distribui",
+        "valor": 500000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210006",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500039928",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+    "inicio_execucao": "03/12/2025",
+    "fim_execucao": "03/12/2026",
+    "valor": 8006750.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "etapa": "01.01 INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+        "item": "NAVEGAÇÃO DO CUIDADO - Atividades para Fortalecimento da Atenção Primária à Saúd",
+        "valor": 8006750.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210007",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500043471",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+    "inicio_execucao": "26/12/2025",
+    "fim_execucao": "26/12/2026",
+    "valor": 7807000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Abrigo de Ar Comprimido Medicinal",
+        "valor": 48468.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Abrigo de Oxigênio Medicinal",
+        "valor": 110266.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Abrigo de Vácuo",
+        "valor": 40810.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Abrigo Gerador de Energia",
+        "valor": 133288.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Abrigo Resíduo Biológico/Contaminado",
+        "valor": 27191.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Abrigo Resíduo Comum",
+        "valor": 27191.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Almoxarifado",
+        "valor": 56853.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Armazenamento Temporário de Resíduos Sólidos",
+        "valor": 12408.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Arquivo de chapas",
+        "valor": 10033.0
+      },
+      {
+        "meta": "01 CONSTRUÇÃO DE UNIDADE DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+        "etapa": "01.01 Construção de UPA - UPA III",
+        "item": "Arquivo médico",
+        "valor": 33734.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210009",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500042374",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS) e fortalecer a gestão local do SUAS e seu controle social.",
+    "inicio_execucao": "26/12/2025",
+    "fim_execucao": "26/12/2035",
+    "valor": 773291.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 773291.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210009",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500042939",
+    "situacao": "Aprovada",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS) e fortalecer a gestão local do SUAS e seu controle social.",
+    "inicio_execucao": "23/12/2025",
+    "fim_execucao": "23/12/2035",
+    "valor": 162337.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do (SUAS)",
+        "valor": 162337.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500035211",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "31/10/2025",
+    "fim_execucao": "31/10/2026",
+    "valor": 12000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oftalmologia - Média Complexidade",
+        "valor": 200000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oncologia - Alta Complexidade",
+        "valor": 1000000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oncologia - Baixa Complexidade",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oncologia - Média Complexidade",
+        "valor": 340000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Alta Complexidade",
+        "valor": 220000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Baixa Complexidade",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Média Complexidade",
+        "valor": 340000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Outras Cirurgias - Alta Complexidade",
+        "valor": 1200000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Outras Cirurgias - Média Complexidad",
+        "valor": 200000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 3000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500035214",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "31/10/2025",
+    "fim_execucao": "31/10/2026",
+    "valor": 100000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "PROGRAMA MAIS ACESSO A ESPECIALISTA - PMAE - OCI em Otorrinolaringologia",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500035215",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "31/10/2025",
+    "fim_execucao": "31/10/2026",
+    "valor": 220638.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 110319.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 110319.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500040635",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "09/12/2025",
+    "fim_execucao": "09/12/2026",
+    "valor": 1600038.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 3675580",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 800019.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 3675580",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Radioterapia - Custeio de",
+        "valor": 800019.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500041057",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "11/12/2025",
+    "fim_execucao": "11/12/2026",
+    "valor": 2000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 2000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500041058",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "11/12/2025",
+    "fim_execucao": "11/12/2026",
+    "valor": 3500038.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 3500038.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500041060",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "11/12/2025",
+    "fim_execucao": "11/12/2026",
+    "valor": 1000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Alta Complexidade",
+        "valor": 600000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Média Complexidade",
+        "valor": 400000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500041061",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "11/12/2025",
+    "fim_execucao": "11/12/2026",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ortopédia - Média Complexidade",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500041062",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "11/12/2025",
+    "fim_execucao": "11/12/2026",
+    "valor": 800000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oftalmologia - Alta Complexidade",
+        "valor": 400000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oftalmologia - Média Complexidade",
+        "valor": 400000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500041268",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "15/12/2025",
+    "fim_execucao": "15/12/2026",
+    "valor": 28865.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 28865.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500041340",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "16/12/2025",
+    "fim_execucao": "16/12/2026",
+    "valor": 1468960.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oncologia - Média Complexidade",
+        "valor": 1468960.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500043221",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "24/12/2025",
+    "fim_execucao": "24/12/2026",
+    "valor": 1500038.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 5672465",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ginecologia - Média Complexidade",
+        "valor": 750019.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 5672465",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Outras Cirurgias - Média Complexidad",
+        "valor": 750019.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500043222",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "24/12/2025",
+    "fim_execucao": "24/12/2026",
+    "valor": 6752427.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Ginecologia - Média Complexidade",
+        "valor": 6752427.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202571210011",
+    "ano": 2025,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202500043360",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "26/12/2025",
+    "fim_execucao": "26/12/2026",
+    "valor": 3361264.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "PMAE COMPONENTE CIRURGIA - (PNRF/MUTIRÃO) - Oncologia - Alta Complexidade",
+        "valor": 3361264.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639170011",
+    "ano": 2026,
+    "autor": "BENES LEOCADIO",
+    "codigo_parceria": "202600015626",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "09/04/2026",
+    "fim_execucao": "09/04/2027",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos Cirúrgicos",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos Clínicos",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639170011",
+    "ano": 2026,
+    "autor": "BENES LEOCADIO",
+    "codigo_parceria": "202600020116",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "15/04/2026",
+    "fim_execucao": "15/04/2027",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 7663242",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos com Finalidade Diagnóstica",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639170011",
+    "ano": 2026,
+    "autor": "BENES LEOCADIO",
+    "codigo_parceria": "202600022259",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "22/04/2026",
+    "fim_execucao": "22/04/2027",
+    "valor": 200000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639940010",
+    "ano": 2026,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202600044294",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "28/10/2026",
+    "fim_execucao": "28/10/2036",
+    "valor": 650000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 650000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639940010",
+    "ano": 2026,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202600044298",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "28/10/2026",
+    "fim_execucao": "28/10/2036",
+    "valor": 350000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 350000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639940018",
+    "ano": 2026,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202600024060",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "04/05/2026",
+    "fim_execucao": "04/05/2027",
+    "valor": 60000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "ALTA COMPLEXIDADE - Onco - Oncologia",
+        "valor": 60000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639940018",
+    "ano": 2026,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202600024061",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "04/05/2026",
+    "fim_execucao": "04/05/2027",
+    "valor": 100000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 0429333",
+        "item": "MÉDIA COMPLEXIDADE - Órteses, Próteses e Materiais Especiais (Não Relacionadas a",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202639940018",
+    "ano": 2026,
+    "autor": "GENERAL GIRAO",
+    "codigo_parceria": "202600043916",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "07/08/2026",
+    "fim_execucao": "07/08/2027",
+    "valor": 110000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2408988",
+        "item": "PESSOA COM DEFICIÊNCIA - CER - Centro Especializado em Reabilitação",
+        "valor": 110000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202640910001",
+    "ano": 2026,
+    "autor": "ZENAIDE MAIA",
+    "codigo_parceria": "202600024416",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "07/05/2026",
+    "fim_execucao": "07/05/2027",
+    "valor": 1000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos Cirúrgicos",
+        "valor": 1000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202640910006",
+    "ano": 2026,
+    "autor": "ZENAIDE MAIA",
+    "codigo_parceria": "202600019281",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "14/04/2026",
+    "fim_execucao": "14/04/2036",
+    "valor": 100000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202640910006",
+    "ano": 2026,
+    "autor": "ZENAIDE MAIA",
+    "codigo_parceria": "202600019286",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "14/04/2026",
+    "fim_execucao": "14/04/2036",
+    "valor": 180000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 180000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202640910009",
+    "ano": 2026,
+    "autor": "ZENAIDE MAIA",
+    "codigo_parceria": "202600028582",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+    "inicio_execucao": "11/05/2026",
+    "fim_execucao": "11/05/2027",
+    "valor": 309805.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+        "etapa": "01.01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE - CNES 2409216",
+        "item": "Computador (Desktop-Básico)",
+        "valor": 5613.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+        "etapa": "01.01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE - CNES 2409216",
+        "item": "Veículo de Passeio - Transporte de Equipe (5 pessoas, 0 Km)",
+        "valor": 97516.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+        "etapa": "01.02 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE - CNES 2408554",
+        "item": "Computador (Desktop-Básico)",
+        "valor": 5613.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+        "etapa": "01.02 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE - CNES 2408554",
+        "item": "Veículo de Passeio - Transporte de Equipe (5 pessoas, 0 Km)",
+        "valor": 97516.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+        "etapa": "01.03 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE - CNES 2656868",
+        "item": "Balde a Pedal",
+        "valor": 418.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+        "etapa": "01.03 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE - CNES 2656868",
+        "item": "Computador (Desktop-Básico)",
+        "valor": 5613.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+        "etapa": "01.03 AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE - CNES 2656868",
+        "item": "Veículo de Passeio - Transporte de Equipe (5 pessoas, 0 Km)",
+        "valor": 97516.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202641420001",
+    "ano": 2026,
+    "autor": "STYVENSON VALENTIM",
+    "codigo_parceria": "202600015627",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "09/04/2026",
+    "fim_execucao": "09/04/2027",
+    "valor": 800000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 7663242",
+        "item": "MÉDIA COMPLEXIDADE - Procedimentos com Finalidade Diagnóstica",
+        "valor": 800000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202641420006",
+    "ano": 2026,
+    "autor": "STYVENSON VALENTIM",
+    "codigo_parceria": "202600019288",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "14/04/2026",
+    "fim_execucao": "14/04/2036",
+    "valor": 300000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 300000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202641630011",
+    "ano": 2026,
+    "autor": "NATALIA BONAVIDES",
+    "codigo_parceria": "202600045682",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "04/11/2026",
+    "fim_execucao": "04/11/2027",
+    "valor": 399888.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 5680.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 5680.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 2840.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 5680.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 5680.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 5680.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 5680.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Ar Condicionado",
+        "valor": 5680.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Bisturi Elétrico (a partir de 151 W)",
+        "valor": 34374.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2503654",
+        "item": "Cardioversor",
+        "valor": 28091.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202642020001",
+    "ano": 2026,
+    "autor": "CARLA DICKSON",
+    "codigo_parceria": "202600020117",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "15/04/2026",
+    "fim_execucao": "15/04/2027",
+    "valor": 500000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "REDE DE URGÊNCIA - UPA - Unidade de Pronto Atendimento",
+        "valor": 500000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202642020006",
+    "ano": 2026,
+    "autor": "CARLA DICKSON",
+    "codigo_parceria": "202600004250",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "10/04/2026",
+    "fim_execucao": "10/04/2036",
+    "valor": 200000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202642020006",
+    "ano": 2026,
+    "autor": "CARLA DICKSON",
+    "codigo_parceria": "202600019284",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "14/04/2026",
+    "fim_execucao": "14/04/2036",
+    "valor": 100000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202642020006",
+    "ano": 2026,
+    "autor": "CARLA DICKSON",
+    "codigo_parceria": "202600044295",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "28/10/2026",
+    "fim_execucao": "28/10/2036",
+    "valor": 100000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202642020006",
+    "ano": 2026,
+    "autor": "CARLA DICKSON",
+    "codigo_parceria": "202600044301",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "28/10/2026",
+    "fim_execucao": "28/10/2036",
+    "valor": 200000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 200000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202642020006",
+    "ano": 2026,
+    "autor": "CARLA DICKSON",
+    "codigo_parceria": "202600045477",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, para a aquisição de equipamentos, materiais permanentes e veículos, visando fortalecer e modernizar as unidades da Rede de Serviços de Proteção Social Básica e Especial do Sistema Único de Assistência Social (SUAS), além da Gestão do SUAS e apoio ao Controle Social. Essa iniciativa busca aprimorar a estrutura física e operacional das unidades, garantindo condições adequadas para a oferta de serviços caráter continuado qualificados à população em situação de vulnerabilidade.  A destinação dos recursos também tem como finalidade ampliar a capacidade de atendimento, melhorar o ambiente de trabalho dos profissionais e assegurar maior eficiência nas ações socioassistenciais, contribuindo para a promoção dos direitos sociais e o fortalecimento do SUAS.",
+    "inicio_execucao": "05/11/2026",
+    "fim_execucao": "05/11/2036",
+    "valor": 100000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202644740002",
+    "ano": 2026,
+    "autor": "SARGENTO GONCALVES",
+    "codigo_parceria": "202600023422",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "27/04/2026",
+    "fim_execucao": "27/04/2027",
+    "valor": 1900000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 3675580",
+        "item": "UNIDADE DE TERAPIA INTENSIVA - Leitos UTI Adulto",
+        "valor": 950000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 3675580",
+        "item": "UNIDADE DE TERAPIA INTENSIVA - Leitos UTI Pediátrico",
+        "valor": 950000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202644740004",
+    "ano": 2026,
+    "autor": "SARGENTO GONCALVES",
+    "codigo_parceria": "202600045681",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE DO RIO GRANDE DO NORTE",
+    "cnpj_beneficiario": "14031955000110",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "04/11/2026",
+    "fim_execucao": "04/11/2027",
+    "valor": 1485000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 2408570",
+        "item": "Tomógrafo Computadorizado (Até 16 canais)",
+        "valor": 1485000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202650410001",
+    "ano": 2026,
+    "autor": "COM. DA SAUDE",
+    "codigo_parceria": "202600041129",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "26/06/2026",
+    "fim_execucao": "26/06/2027",
+    "valor": 78502.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "URGÊNCIA E EMERGÊNCIA - UPA 24h - Unidade de Pronto Atendimento",
+        "valor": 78502.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202650490001",
+    "ano": 2026,
+    "autor": "COM. DE PREVI., ASSIS. SOCI, INFAN., ADOL. E FAMIL",
+    "codigo_parceria": "202600042559",
+    "situacao": "Em Execução",
+    "ente_repassador": "Diretoria-Executiva do Fundo Nacional de Assistência Social",
+    "beneficiario": "FUMAS - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "cnpj_beneficiario": "14626883000154",
+    "objeto": "O objetivo é repassar recursos federais do Fundo Nacional de Assistência Social (FNAS) ao Fundo de Assistência Social do ente federado vinculado a esta programação, com o intuito de fortalecer e ampliar a oferta de serviços socioassistenciais de caráter continuado do Sistema Único de Assistência Social (SUAS).",
+    "inicio_execucao": "28/10/2026",
+    "fim_execucao": "28/10/2036",
+    "valor": 109000.0,
+    "funcao": "Assistência social",
+    "itens_plano": [
+      {
+        "meta": "01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "etapa": "01.01 Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "item": "Estruturação da Rede de Serviços e Fortalecimento da Gestão do SUAS",
+        "valor": 109000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202660060002",
+    "ano": 2026,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202600032020",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "15/05/2026",
+    "fim_execucao": "15/05/2027",
+    "valor": 800000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE AMBULATORIAL - OCI em Oncologia",
+        "valor": 50000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE AMBULATORIAL - OCI em Ortopedia",
+        "valor": 50000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE AMBULATORIAL - OCI em Otorrinolarin",
+        "valor": 50000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oftalmologia - Média Co",
+        "valor": 26000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oncologia - Alta Comple",
+        "valor": 42000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oncologia - Baixa Compl",
+        "valor": 26000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oncologia - Média Compl",
+        "valor": 26000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Ortopédia - Alta Comple",
+        "valor": 26000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202660060002",
+    "ano": 2026,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202600032021",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "15/05/2026",
+    "fim_execucao": "15/05/2027",
+    "valor": 5000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 600000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 600000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE AMBULATORIAL - OCI em Oncologia",
+        "valor": 400000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE AMBULATORIAL - OCI em Ortopedia",
+        "valor": 400000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE AMBULATORIAL - OCI em Otorrinolarin",
+        "valor": 400000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oftalmologia - Média Co",
+        "valor": 100000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oncologia - Alta Comple",
+        "valor": 400000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oncologia - Baixa Compl",
+        "valor": 200000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Oncologia - Média Compl",
+        "valor": 200000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "PROGRAMA AGORA TEM ESPECIALISTA - COMPONENTE CIRÚRGICO - Ortopédia - Alta Comple",
+        "valor": 100000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202660060002",
+    "ano": 2026,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202600032022",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "15/05/2026",
+    "fim_execucao": "15/05/2027",
+    "valor": 1709307.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "URGÊNCIA E EMERGÊNCIA - UPA 24h - Unidade de Pronto Atendimento",
+        "valor": 1709307.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202660060002",
+    "ano": 2026,
+    "autor": "COM. ASSUNTOS SOCIAIS",
+    "codigo_parceria": "202600032023",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "15/05/2026",
+    "fim_execucao": "15/05/2027",
+    "valor": 642000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2408988",
+        "item": "PESSOA COM DEFICIÊNCIA - Centro Especializado de Reabilitação - CER",
+        "valor": 642000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600037176",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "01/06/2026",
+    "fim_execucao": "01/06/2027",
+    "valor": 6000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Medicina Nuclear - Diagnós",
+        "valor": 6000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600037177",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "01/06/2026",
+    "fim_execucao": "01/06/2027",
+    "valor": 2049430.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Medicina Nuclear - Diagnós",
+        "valor": 2049430.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600039472",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "16/06/2026",
+    "fim_execucao": "16/06/2027",
+    "valor": 200771.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "OUTRAS AÇÕES DA MÉDIA E ALTA COMPLEXIDADE - Alta Complexidade",
+        "valor": 70269.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "OUTRAS AÇÕES DA MÉDIA E ALTA COMPLEXIDADE - Média Complexidade",
+        "valor": 70269.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 60233.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600040701",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/06/2026",
+    "fim_execucao": "23/06/2027",
+    "valor": 166022.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Medicina Nuclear - Diagnós",
+        "valor": 166022.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600040702",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "23/06/2026",
+    "fim_execucao": "23/06/2027",
+    "valor": 200135.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409186",
+        "item": "OUTRAS AÇÕES DA MÉDIA E ALTA COMPLEXIDADE - Média Complexidade",
+        "valor": 140000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409186",
+        "item": "URGÊNCIA E EMERGÊNCIA - Pronto Atendimento",
+        "valor": 60135.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600040871",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "24/06/2026",
+    "fim_execucao": "24/06/2027",
+    "valor": 2000110.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "URGÊNCIA E EMERGÊNCIA - UPA 24h - Unidade de Pronto Atendimento",
+        "valor": 2000110.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600040872",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "24/06/2026",
+    "fim_execucao": "24/06/2027",
+    "valor": 34000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409194",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Medicina Nuclear - Diagnós",
+        "valor": 34000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600040873",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "24/06/2026",
+    "fim_execucao": "24/06/2027",
+    "valor": 300022.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 150011.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2409151",
+        "item": "POLÍTICA NACIONAL DE PREVENÇÃO E CONTROLE DO CÂNCER - Quimioterapia - Custeio pa",
+        "valor": 150011.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600041512",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "29/06/2026",
+    "fim_execucao": "29/06/2027",
+    "valor": 13000000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "OUTRAS AÇÕES DA MÉDIA E ALTA COMPLEXIDADE - Alta Complexidade",
+        "valor": 4000000.0
+      },
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "URGÊNCIA E EMERGÊNCIA - UPA 24h - Unidade de Pronto Atendimento",
+        "valor": 9000000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600041513",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "29/06/2026",
+    "fim_execucao": "29/06/2027",
+    "valor": 3000135.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 6347223",
+        "item": "URGÊNCIA E EMERGÊNCIA - UPA 24h - Unidade de Pronto Atendimento",
+        "valor": 3000135.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210005",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600043917",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+    "inicio_execucao": "07/08/2026",
+    "fim_execucao": "07/08/2027",
+    "valor": 40000.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+        "etapa": "01.01 INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC) - CNES 2408988",
+        "item": "PESSOA COM DEFICIÊNCIA - Centro Especializado de Reabilitação - CER",
+        "valor": 40000.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210009",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600042310",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "01/07/2026",
+    "fim_execucao": "01/07/2027",
+    "valor": 166131.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 7408765",
+        "item": "Poltrona Hospitalar",
+        "valor": 20510.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 7408765",
+        "item": "Poltrona Hospitalar",
+        "valor": 20510.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 7408765",
+        "item": "Poltrona Hospitalar",
+        "valor": 20510.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 7408765",
+        "item": "Poltrona Hospitalar",
+        "valor": 20510.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 6531288",
+        "item": "Poltrona Hospitalar",
+        "valor": 22561.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 6531288",
+        "item": "Poltrona Hospitalar",
+        "valor": 20510.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 6531288",
+        "item": "Poltrona Hospitalar",
+        "valor": 20510.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 6531288",
+        "item": "Poltrona Hospitalar",
+        "valor": 20510.0
+      }
+    ]
+  },
+  {
+    "codigo_emenda": "202671210009",
+    "ano": 2026,
+    "autor": "BANCADA DO RIO GRANDE DO NORTE",
+    "codigo_parceria": "202600045683",
+    "situacao": "Aprovada",
+    "ente_repassador": "Ministério da Saúde",
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj_beneficiario": "19376335000137",
+    "objeto": "AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+    "inicio_execucao": "04/11/2026",
+    "fim_execucao": "04/11/2027",
+    "valor": 152436.0,
+    "funcao": "Saúde",
+    "itens_plano": [
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 7120591",
+        "item": "Unidade Móvel da Saúde - SAMU 192 Sem Equipamentos (Motolância)",
+        "valor": 50812.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.02 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 7120575",
+        "item": "Unidade Móvel da Saúde - SAMU 192 Sem Equipamentos (Motolância)",
+        "valor": 50812.0
+      },
+      {
+        "meta": "01 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "etapa": "01.03 AQUISIÇÃO DE EQUIPAMENTO E MATERIAL PERMANENTE - CNES 7120583",
+        "item": "Unidade Móvel da Saúde - SAMU 192 Sem Equipamentos (Motolância)",
+        "valor": 50812.0
+      }
+    ]
+  }
+]
